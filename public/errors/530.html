@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <meta name="robots" content="noindex, nofollow">
+  <title data-i18n="pages.530.pageTitle">HTTP 530 · Origin DNS error · provider-specific | Orbit Space</title>
+  <link rel="stylesheet" href="__ORBIT_ERROR_URL__css/error-pages.css">
+  <script src="__ORBIT_ERROR_URL__js/localization.js" defer></script>
+  <script src="__ORBIT_ERROR_URL__js/navigation.js" defer></script>
+  <script src="__ORBIT_ERROR_URL__js/space-effects.js" defer></script>
+</head>
+<body>
+  <!-- This native switch can pause CSS animations even when JavaScript is unavailable. -->
+  <input
+    class="motion-toggle-input"
+    id="motion-toggle"
+    type="checkbox"
+    role="switch"
+    checked
+    aria-label="Background effects"
+    data-i18n-aria-label="controls.motionAria"
+  >
+
+  <!-- Decorative space scene. All three star layers move at different depths. -->
+  <div class="sky" aria-hidden="true">
+    <div class="star-layer star-layer--far" data-parallax-depth="1"></div>
+    <div class="star-layer star-layer--middle" data-parallax-depth="2"></div>
+    <div class="star-layer star-layer--near" data-parallax-depth="3"></div>
+    <div class="nebula"></div>
+    <div class="planet-wrap">
+      <div class="orbit"></div>
+      <div class="planet"></div>
+    </div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star shooting-star--second"></div>
+  </div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.3" />
+            <ellipse cx="12" cy="12" rx="11" ry="4.2" stroke="currentColor" stroke-width="1.1" transform="rotate(-28 12 12)" />
+            <circle cx="17.4" cy="7.8" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span data-i18n="site.header">ORBIT / NETWORK CONTROL</span>
+      </div>
+
+      <div class="header-controls">
+        <label class="motion-control" for="motion-toggle">
+          <span class="motion-label" data-i18n="controls.motionLabel">Background effects</span>
+          <span class="motion-switch" aria-hidden="true"></span>
+        </label>
+        <nav class="language-switch" aria-label="Language selection" data-i18n-aria-label="controls.languageNav" hidden>
+          <button type="button" data-language="de" aria-label="Switch language to German" data-i18n-aria-label="controls.languageDE">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="en" aria-label="Switch language to English" data-i18n-aria-label="controls.languageEN">EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="content" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="pages.530.eyebrow">ORIGIN DNS ERROR</p>
+        <p class="code" aria-label="HTTP status code 530" data-i18n-aria-label="pages.530.codeLabel">530</p>
+        <h1 id="page-title" data-i18n="pages.530.title">The origin coordinates could not be resolved.</h1>
+        <p class="lead" data-i18n="pages.530.description">The provider could not resolve the DNS name of the origin server. Check the DNS records and the hostname configured at the provider.</p>
+        <p class="detail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" />
+            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span data-i18n="pages.530.detail">The origin hostname could not be resolved.</span>
+        </p>
+
+        <div class="actions">
+          <!-- A useful, working homepage link remains if every script fails. -->
+          <a class="home-link" href="/" data-navigation-link>
+            <span class="button-label" data-i18n="navigation.home">Go to homepage</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="site.footer">ORBITAL RESPONSE SYSTEM</span>
+      <span data-i18n="pages.530.footer">HTTP 530 · Origin DNS error · provider-specific</span>
+    </footer>
+  </div>
+</body>
+</html>

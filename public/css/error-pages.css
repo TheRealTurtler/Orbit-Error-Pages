@@ -1,0 +1,792 @@
+/* ==========================================================================
+   Orbit Space — shared error-page styles
+   Edit this file to change the look of every HTTP error page.
+   ========================================================================== */
+
+/* 1. Design tokens --------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  --color-background: #070b18;
+  --color-text: #f3f6ff;
+  --color-muted: #a7b2cc;
+  --color-cyan: #8ce8ff;
+  --color-violet: #9c9bff;
+  --color-border: rgb(183 205 255 / 18%);
+  --content-width: 1160px;
+  --page-gutter: clamp(1.2rem, 4vw, 2.2rem);
+}
+
+/* 2. Reset and document defaults ------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 78% 24%, rgb(84 79 183 / 24%), transparent 34rem),
+    radial-gradient(ellipse at 12% 82%, rgb(20 120 157 / 16%), transparent 32rem),
+    linear-gradient(145deg, #090e20 0%, #070b18 54%, #0b1022 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 3. Background scene ------------------------------------------------------ */
+.sky {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+/* Each layer is a single, non-repeating star field. The deliberately
+   irregular percentage coordinates avoid the tiled/grid appearance of a
+   repeating background. Star size and alpha vary to create a little depth. */
+.star-layer {
+  position: absolute;
+  inset: -4%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 420ms cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Distant stars: a rich field of tiny, mostly dim points. The positions are
+   deliberately irregular and non-repeating; size, tint and brightness vary. */
+.star-layer--far {
+  opacity: .58;
+  background-image:
+    radial-gradient(circle at 35.8% 98.9%, rgb(198 222 255 / 83%) 0 0.4px, transparent 0.71px),
+    radial-gradient(circle at 55.9% 70.4%, rgb(222 237 255 / 56%) 0 0.49px, transparent 0.93px),
+    radial-gradient(circle at 11.4% 55.6%, rgb(255 255 255 / 68%) 0 0.46px, transparent 0.89px),
+    radial-gradient(circle at 88.8% 45.2%, rgb(222 237 255 / 82%) 0 0.63px, transparent 1.26px),
+    radial-gradient(circle at 12.6% 83.2%, rgb(255 255 255 / 47%) 0 0.68px, transparent 1.21px),
+    radial-gradient(circle at 45.0% 8.7%, rgb(255 255 255 / 64%) 0 0.51px, transparent 1.0px),
+    radial-gradient(circle at 75.3% 91.4%, rgb(255 255 255 / 78%) 0 0.42px, transparent 0.84px),
+    radial-gradient(circle at 8.7% 92.7%, rgb(190 225 245 / 62%) 0 0.46px, transparent 0.84px),
+    radial-gradient(circle at 7.9% 47.9%, rgb(190 225 245 / 85%) 0 0.62px, transparent 1.13px),
+    radial-gradient(circle at 38.8% 70.0%, rgb(198 222 255 / 52%) 0 0.69px, transparent 1.34px),
+    radial-gradient(circle at 11.6% 88.8%, rgb(222 237 255 / 69%) 0 0.67px, transparent 1.13px),
+    radial-gradient(circle at 59.0% 28.1%, rgb(255 255 255 / 83%) 0 0.38px, transparent 0.69px),
+    radial-gradient(circle at 1.9% 41.0%, rgb(255 255 255 / 70%) 0 0.51px, transparent 0.97px),
+    radial-gradient(circle at 61.6% 12.7%, rgb(255 255 255 / 88%) 0 0.45px, transparent 0.76px),
+    radial-gradient(circle at 33.1% 31.3%, rgb(198 222 255 / 85%) 0 0.37px, transparent 0.7px),
+    radial-gradient(circle at 13.9% 37.9%, rgb(224 222 255 / 37%) 0 0.56px, transparent 1.06px),
+    radial-gradient(circle at 47.7% 28.8%, rgb(255 255 255 / 43%) 0 0.44px, transparent 0.81px),
+    radial-gradient(circle at 86.3% 35.0%, rgb(255 255 255 / 48%) 0 0.47px, transparent 0.8px),
+    radial-gradient(circle at 96.4% 35.8%, rgb(255 255 255 / 67%) 0 0.39px, transparent 0.67px),
+    radial-gradient(circle at 43.1% 59.1%, rgb(255 255 255 / 68%) 0 0.42px, transparent 0.84px),
+    radial-gradient(circle at 41.3% 79.4%, rgb(255 255 255 / 45%) 0 0.66px, transparent 1.15px),
+    radial-gradient(circle at 34.6% 88.9%, rgb(255 255 255 / 51%) 0 0.47px, transparent 0.87px),
+    radial-gradient(circle at 24.6% 9.7%, rgb(190 225 245 / 39%) 0 0.66px, transparent 1.31px),
+    radial-gradient(circle at 18.3% 89.1%, rgb(255 255 255 / 40%) 0 0.57px, transparent 1.11px),
+    radial-gradient(circle at 62.7% 36.8%, rgb(224 222 255 / 47%) 0 0.61px, transparent 1.17px),
+    radial-gradient(circle at 86.7% 70.5%, rgb(190 225 245 / 87%) 0 0.53px, transparent 1.08px),
+    radial-gradient(circle at 70.7% 30.3%, rgb(255 255 255 / 51%) 0 0.68px, transparent 1.24px),
+    radial-gradient(circle at 89.0% 93.7%, rgb(255 255 255 / 58%) 0 0.53px, transparent 1.14px),
+    radial-gradient(circle at 10.0% 40.6%, rgb(255 255 255 / 88%) 0 0.66px, transparent 1.17px),
+    radial-gradient(circle at 13.0% 8.6%, rgb(222 237 255 / 53%) 0 0.48px, transparent 0.93px),
+    radial-gradient(circle at 52.4% 95.9%, rgb(224 222 255 / 40%) 0 0.42px, transparent 0.82px),
+    radial-gradient(circle at 23.1% 38.2%, rgb(255 255 255 / 58%) 0 0.49px, transparent 0.98px),
+    radial-gradient(circle at 85.1% 19.2%, rgb(198 222 255 / 69%) 0 0.67px, transparent 1.38px),
+    radial-gradient(circle at 17.1% 24.3%, rgb(255 255 255 / 42%) 0 0.59px, transparent 1.03px),
+    radial-gradient(circle at 44.8% 38.3%, rgb(198 222 255 / 75%) 0 0.63px, transparent 1.31px),
+    radial-gradient(circle at 11.8% 31.0%, rgb(198 222 255 / 82%) 0 0.61px, transparent 1.23px),
+    radial-gradient(circle at 14.5% 85.8%, rgb(222 237 255 / 57%) 0 0.62px, transparent 1.09px),
+    radial-gradient(circle at 13.8% 34.0%, rgb(222 237 255 / 83%) 0 0.62px, transparent 1.06px),
+    radial-gradient(circle at 87.8% 91.1%, rgb(255 255 255 / 62%) 0 0.68px, transparent 1.28px),
+    radial-gradient(circle at 90.9% 66.6%, rgb(255 255 255 / 87%) 0 0.49px, transparent 0.85px),
+    radial-gradient(circle at 3.3% 6.7%, rgb(198 222 255 / 70%) 0 0.72px, transparent 1.22px),
+    radial-gradient(circle at 45.5% 39.5%, rgb(255 255 255 / 41%) 0 0.41px, transparent 0.72px),
+    radial-gradient(circle at 84.1% 2.1%, rgb(198 222 255 / 46%) 0 0.57px, transparent 1.15px),
+    radial-gradient(circle at 25.2% 7.5%, rgb(222 237 255 / 86%) 0 0.66px, transparent 1.15px),
+    radial-gradient(circle at 39.3% 78.0%, rgb(190 225 245 / 83%) 0 0.59px, transparent 1.08px),
+    radial-gradient(circle at 34.8% 51.8%, rgb(190 225 245 / 74%) 0 0.53px, transparent 0.94px),
+    radial-gradient(circle at 58.4% 29.7%, rgb(255 255 255 / 56%) 0 0.63px, transparent 1.06px),
+    radial-gradient(circle at 39.9% 96.3%, rgb(255 255 255 / 41%) 0 0.52px, transparent 1.0px),
+    radial-gradient(circle at 54.8% 21.7%, rgb(255 255 255 / 76%) 0 0.53px, transparent 0.91px),
+    radial-gradient(circle at 93.8% 21.1%, rgb(198 222 255 / 64%) 0 0.62px, transparent 1.05px),
+    radial-gradient(circle at 85.3% 78.3%, rgb(255 255 255 / 34%) 0 0.43px, transparent 0.72px),
+    radial-gradient(circle at 28.3% 51.9%, rgb(255 255 255 / 60%) 0 0.54px, transparent 1.09px),
+    radial-gradient(circle at 93.9% 15.5%, rgb(222 237 255 / 52%) 0 0.71px, transparent 1.34px),
+    radial-gradient(circle at 25.5% 36.9%, rgb(255 255 255 / 75%) 0 0.69px, transparent 1.19px),
+    radial-gradient(circle at 31.9% 86.7%, rgb(190 225 245 / 61%) 0 0.49px, transparent 0.95px),
+    radial-gradient(circle at 66.3% 83.7%, rgb(222 237 255 / 38%) 0 0.48px, transparent 0.84px),
+    radial-gradient(circle at 91.2% 44.3%, rgb(255 255 255 / 70%) 0 0.43px, transparent 0.76px),
+    radial-gradient(circle at 13.3% 41.5%, rgb(198 222 255 / 76%) 0 0.56px, transparent 1.11px),
+    radial-gradient(circle at 82.3% 4.1%, rgb(198 222 255 / 88%) 0 0.39px, transparent 0.83px),
+    radial-gradient(circle at 34.3% 70.1%, rgb(255 255 255 / 67%) 0 0.66px, transparent 1.33px),
+    radial-gradient(circle at 59.8% 83.7%, rgb(255 255 255 / 56%) 0 0.63px, transparent 1.09px),
+    radial-gradient(circle at 43.0% 65.5%, rgb(198 222 255 / 39%) 0 0.42px, transparent 0.88px),
+    radial-gradient(circle at 1.9% 85.9%, rgb(222 237 255 / 80%) 0 0.57px, transparent 1.04px),
+    radial-gradient(circle at 55.8% 1.1%, rgb(255 255 255 / 71%) 0 0.43px, transparent 0.86px),
+    radial-gradient(circle at 47.7% 81.2%, rgb(255 255 255 / 64%) 0 0.55px, transparent 1.0px),
+    radial-gradient(circle at 14.0% 34.9%, rgb(255 255 255 / 58%) 0 0.65px, transparent 1.12px);
+}
+
+/* Mid-distance stars: fewer, brighter and slightly larger to add depth. */
+.star-layer--middle {
+  opacity: .66;
+  background-image:
+    radial-gradient(circle at 10.6% 24.1%, rgb(224 222 255 / 82%) 0 0.84px, transparent 1.6px),
+    radial-gradient(circle at 97.9% 15.2%, rgb(224 222 255 / 53%) 0 0.82px, transparent 1.74px),
+    radial-gradient(circle at 65.6% 22.8%, rgb(190 225 245 / 60%) 0 1.01px, transparent 2.02px),
+    radial-gradient(circle at 30.8% 9.2%, rgb(255 255 255 / 92%) 0 0.96px, transparent 1.7px),
+    radial-gradient(circle at 87.4% 27.9%, rgb(190 225 245 / 93%) 0 0.82px, transparent 1.35px),
+    radial-gradient(circle at 86.9% 45.6%, rgb(255 255 255 / 92%) 0 0.85px, transparent 1.57px),
+    radial-gradient(circle at 31.8% 20.4%, rgb(255 255 255 / 93%) 0 0.99px, transparent 1.9px),
+    radial-gradient(circle at 81.8% 9.5%, rgb(224 222 255 / 80%) 0 0.87px, transparent 1.76px),
+    radial-gradient(circle at 98.0% 26.8%, rgb(198 222 255 / 79%) 0 0.97px, transparent 1.73px),
+    radial-gradient(circle at 33.0% 32.1%, rgb(255 255 255 / 85%) 0 0.87px, transparent 1.83px),
+    radial-gradient(circle at 20.8% 24.1%, rgb(255 255 255 / 96%) 0 0.59px, transparent 1.01px),
+    radial-gradient(circle at 13.1% 67.0%, rgb(255 255 255 / 86%) 0 0.72px, transparent 1.2px),
+    radial-gradient(circle at 86.0% 8.3%, rgb(190 225 245 / 75%) 0 0.85px, transparent 1.59px),
+    radial-gradient(circle at 80.5% 19.0%, rgb(255 255 255 / 78%) 0 0.85px, transparent 1.41px),
+    radial-gradient(circle at 62.2% 61.9%, rgb(255 255 255 / 96%) 0 0.71px, transparent 1.26px),
+    radial-gradient(circle at 19.2% 76.0%, rgb(255 255 255 / 56%) 0 0.64px, transparent 1.28px),
+    radial-gradient(circle at 12.2% 14.2%, rgb(198 222 255 / 47%) 0 0.75px, transparent 1.36px),
+    radial-gradient(circle at 96.4% 15.1%, rgb(198 222 255 / 52%) 0 0.7px, transparent 1.22px),
+    radial-gradient(circle at 78.1% 77.7%, rgb(255 255 255 / 57%) 0 0.91px, transparent 1.63px),
+    radial-gradient(circle at 76.6% 40.9%, rgb(198 222 255 / 55%) 0 0.78px, transparent 1.66px),
+    radial-gradient(circle at 46.2% 6.9%, rgb(255 255 255 / 58%) 0 0.96px, transparent 1.92px),
+    radial-gradient(circle at 98.9% 62.0%, rgb(255 255 255 / 62%) 0 0.98px, transparent 2.0px),
+    radial-gradient(circle at 69.2% 44.9%, rgb(222 237 255 / 62%) 0 0.8px, transparent 1.43px),
+    radial-gradient(circle at 5.9% 3.4%, rgb(255 255 255 / 49%) 0 0.66px, transparent 1.34px),
+    radial-gradient(circle at 59.7% 39.3%, rgb(255 255 255 / 67%) 0 0.85px, transparent 1.76px),
+    radial-gradient(circle at 72.1% 38.7%, rgb(255 255 255 / 47%) 0 0.81px, transparent 1.66px),
+    radial-gradient(circle at 34.3% 12.1%, rgb(222 237 255 / 82%) 0 0.74px, transparent 1.37px),
+    radial-gradient(circle at 62.2% 85.2%, rgb(255 255 255 / 74%) 0 1.01px, transparent 1.9px),
+    radial-gradient(circle at 68.8% 57.2%, rgb(198 222 255 / 55%) 0 0.67px, transparent 1.15px),
+    radial-gradient(circle at 98.8% 19.6%, rgb(224 222 255 / 55%) 0 0.86px, transparent 1.43px),
+    radial-gradient(circle at 80.3% 64.6%, rgb(255 255 255 / 47%) 0 0.93px, transparent 1.66px),
+    radial-gradient(circle at 69.3% 86.0%, rgb(222 237 255 / 64%) 0 0.73px, transparent 1.52px),
+    radial-gradient(circle at 69.6% 15.8%, rgb(222 237 255 / 75%) 0 0.83px, transparent 1.75px),
+    radial-gradient(circle at 27.6% 42.2%, rgb(255 255 255 / 51%) 0 0.61px, transparent 1.15px),
+    radial-gradient(circle at 52.7% 83.7%, rgb(255 255 255 / 95%) 0 0.62px, transparent 1.28px),
+    radial-gradient(circle at 35.3% 90.7%, rgb(222 237 255 / 52%) 0 0.67px, transparent 1.17px),
+    radial-gradient(circle at 44.2% 14.2%, rgb(198 222 255 / 84%) 0 0.58px, transparent 0.98px),
+    radial-gradient(circle at 45.8% 49.2%, rgb(255 255 255 / 54%) 0 0.88px, transparent 1.78px),
+    radial-gradient(circle at 35.7% 80.3%, rgb(222 237 255 / 85%) 0 0.97px, transparent 2.01px),
+    radial-gradient(circle at 59.3% 72.4%, rgb(255 255 255 / 63%) 0 0.88px, transparent 1.8px);
+}
+
+/* Nearby stars: a restrained set of larger highlights in the foreground. */
+.star-layer--near {
+  opacity: .7;
+  background-image:
+    radial-gradient(circle at 2.7% 38.5%, rgb(222 237 255 / 83%) 0 0.94px, transparent 1.79px),
+    radial-gradient(circle at 7.0% 3.2%, rgb(255 255 255 / 67%) 0 1.34px, transparent 2.82px),
+    radial-gradient(circle at 78.0% 16.2%, rgb(255 255 255 / 89%) 0 0.84px, transparent 1.62px),
+    radial-gradient(circle at 96.6% 19.1%, rgb(255 255 255 / 53%) 0 1.1px, transparent 1.97px),
+    radial-gradient(circle at 49.0% 11.7%, rgb(255 255 255 / 72%) 0 1.25px, transparent 2.35px),
+    radial-gradient(circle at 83.6% 63.2%, rgb(255 255 255 / 58%) 0 0.82px, transparent 1.75px),
+    radial-gradient(circle at 80.5% 56.8%, rgb(222 237 255 / 56%) 0 1.18px, transparent 2.53px),
+    radial-gradient(circle at 30.3% 83.7%, rgb(255 255 255 / 61%) 0 0.86px, transparent 1.51px),
+    radial-gradient(circle at 15.1% 3.6%, rgb(222 237 255 / 82%) 0 1.19px, transparent 2.2px),
+    radial-gradient(circle at 3.2% 91.1%, rgb(224 222 255 / 71%) 0 0.87px, transparent 1.83px),
+    radial-gradient(circle at 54.3% 75.5%, rgb(190 225 245 / 87%) 0 0.99px, transparent 2.08px),
+    radial-gradient(circle at 35.6% 8.9%, rgb(255 255 255 / 65%) 0 1.12px, transparent 2.1px),
+    radial-gradient(circle at 8.4% 16.7%, rgb(222 237 255 / 81%) 0 0.85px, transparent 1.42px),
+    radial-gradient(circle at 76.9% 35.8%, rgb(255 255 255 / 62%) 0 0.84px, transparent 1.54px),
+    radial-gradient(circle at 63.8% 56.0%, rgb(222 237 255 / 67%) 0 0.84px, transparent 1.69px),
+    radial-gradient(circle at 73.0% 29.1%, rgb(255 255 255 / 72%) 0 1.05px, transparent 2.12px),
+    radial-gradient(circle at 25.2% 40.4%, rgb(255 255 255 / 86%) 0 1.34px, transparent 2.63px),
+    radial-gradient(circle at 98.0% 76.3%, rgb(255 255 255 / 78%) 0 1.34px, transparent 2.61px),
+    radial-gradient(circle at 47.1% 10.2%, rgb(222 237 255 / 50%) 0 1.05px, transparent 1.8px),
+    radial-gradient(circle at 46.0% 57.7%, rgb(198 222 255 / 75%) 0 1.36px, transparent 2.78px);
+}
+
+.nebula {
+  position: absolute;
+  top: 8%;
+  right: -12%;
+  width: 52vw;
+  height: 38vw;
+  min-width: 420px;
+  min-height: 300px;
+  border-radius: 50%;
+  background: #5964c9;
+  filter: blur(72px);
+  opacity: .12;
+  transform: rotate(-24deg);
+}
+
+/* 4. Planet, orbit and meteor streaks -------------------------------------- */
+.planet-wrap {
+  position: absolute;
+  top: 11%;
+  right: max(4vw, calc((100vw - 1200px) / 2));
+  width: clamp(270px, 37vw, 510px);
+  aspect-ratio: 1;
+  opacity: .9;
+}
+
+.planet {
+  position: absolute;
+  inset: 12%;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 22%, rgb(245 250 255 / 94%) 0%, rgb(164 198 231 / 68%) 10%, transparent 31%),
+    radial-gradient(ellipse at 69% 72%, rgb(17 30 65 / 95%) 0%, transparent 45%),
+    linear-gradient(135deg, #b8d5e8 0%, #527da8 28%, #263e70 57%, #10172f 100%);
+  box-shadow:
+    inset -26px -22px 48px rgb(0 0 0 / 62%),
+    inset 13px 10px 24px rgb(255 255 255 / 18%),
+    0 0 70px rgb(106 165 255 / 18%);
+}
+
+.planet::before {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 37%, transparent 0 8%, rgb(17 39 71 / 55%) 9% 11%, transparent 12%),
+    radial-gradient(ellipse at 63% 28%, rgb(228 240 255 / 50%) 0 2%, transparent 14%),
+    radial-gradient(ellipse at 55% 61%, rgb(10 24 55 / 52%) 0 12%, transparent 26%),
+    repeating-linear-gradient(165deg, transparent 0 19px, rgb(225 239 255 / 12%) 20px 22px, transparent 23px 39px);
+  content: "";
+  opacity: .32;
+  mix-blend-mode: screen;
+}
+
+.planet::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(110deg, transparent 42%, rgb(2 7 21 / 58%) 100%);
+  content: "";
+}
+
+.orbit {
+  position: absolute;
+  top: 32%;
+  left: -12.5%;
+  width: 125%;
+  height: 36%;
+  border: 1px solid rgb(164 214 255 / 32%);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgb(111 194 255 / 8%);
+  transform: rotate(-23deg);
+}
+
+.orbit::before {
+  position: absolute;
+  top: 9%;
+  left: 18%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d7fbff;
+  box-shadow: 0 0 13px 4px rgb(133 229 255 / 50%);
+  content: "";
+}
+
+.shooting-star {
+  position: absolute;
+  top: 23%;
+  left: 9%;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(174 235 255 / 90%), transparent);
+  opacity: 0;
+  transform: rotate(-34deg);
+}
+
+.shooting-star--second {
+  top: 68%;
+  left: 70%;
+  transform: rotate(-25deg) scale(.7);
+}
+
+/* 5. Main page frame ------------------------------------------------------- */
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--content-width));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 34px var(--page-gutter) 24px;
+}
+
+.topbar,
+.brand,
+.header-controls,
+.motion-control,
+.language-switch,
+.actions,
+.footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  gap: 20px;
+  color: #b7c5e1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.brand {
+  min-width: 0;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgb(148 219 255 / 40%);
+  border-radius: 50%;
+  color: var(--color-cyan);
+  box-shadow: 0 0 22px rgb(91 207 255 / 12%);
+}
+
+.brand-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.header-controls {
+  justify-content: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* 6. Motion and language controls ----------------------------------------- */
+.motion-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.motion-control {
+  gap: 9px;
+  color: #94a4c4;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.motion-label {
+  /* The label describes the control; the switch itself communicates its state. */
+  white-space: nowrap;
+}
+
+.motion-switch {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border: 1px solid rgb(151 191 225 / 42%);
+  border-radius: 999px;
+  background: rgb(30 45 76 / 78%);
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.motion-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a7b2cc;
+  content: "";
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.motion-toggle-input:checked ~ .shell .motion-switch,
+.motion-toggle-input:checked ~ .gallery-shell .motion-switch {
+  /* Checked means the background effects are ON. */
+  border-color: rgb(140 232 255 / 70%);
+  background: rgb(53 117 145 / 65%);
+}
+
+.motion-toggle-input:checked ~ .shell .motion-switch::after,
+.motion-toggle-input:checked ~ .gallery-shell .motion-switch::after {
+  background: #d7fbff;
+  transform: translateX(13px);
+}
+
+.motion-toggle-input:focus-visible ~ .shell .motion-control,
+.motion-toggle-input:focus-visible ~ .gallery-shell .motion-control {
+  border-radius: 5px;
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 6px;
+}
+
+.language-switch {
+  gap: 7px;
+  color: #647594;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.language-switch button {
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: #8291b1;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.language-switch button[aria-pressed="true"] {
+  color: var(--color-cyan);
+}
+
+.language-switch button:hover {
+  color: #e8f8ff;
+}
+
+/* 7. Error message content ------------------------------------------------- */
+main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: min(100%, 680px);
+  padding: 76px 0 92px;
+}
+
+.content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 17px;
+  color: var(--color-cyan);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .19em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 12px var(--color-cyan);
+  content: "";
+}
+
+.code {
+  margin: 0 0 4px;
+  color: #f6f8ff;
+  font-size: clamp(5.8rem, 13vw, 10.2rem);
+  font-weight: 800;
+  letter-spacing: -.085em;
+  line-height: .88;
+  text-shadow: 0 0 44px rgb(139 206 255 / 13%);
+}
+
+h1 {
+  max-width: 590px;
+  margin: 24px 0 14px;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 540px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0 29px;
+  color: #8291b1;
+  font-size: 12px;
+  letter-spacing: .02em;
+  line-height: 1.6;
+}
+
+.detail svg {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  color: #8c9bbb;
+}
+
+/* 8. Primary navigation link ---------------------------------------------- */
+.actions {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.home-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 20px;
+  border: 1px solid rgb(151 230 255 / 45%);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #b5f2ff, #78c9ec);
+  box-shadow: 0 8px 26px rgb(72 185 225 / 17%);
+  color: #06121e;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.home-link:hover {
+  box-shadow: 0 12px 32px rgb(72 185 225 / 27%);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.home-link:focus-visible,
+.language-switch button:focus-visible {
+  outline: 2px solid #e8f8ff;
+  outline-offset: 4px;
+}
+
+.home-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 9. Footer --------------------------------------------------------------- */
+.footer {
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(183 205 255 / 10%);
+  color: #8290ad;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.footer span:last-child {
+  color: #94a4c4;
+  letter-spacing: .12em;
+  text-align: right;
+}
+
+/* 10. Motion: animate only for users who have not requested reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .planet-wrap {
+    animation: planet-float 10s ease-in-out infinite;
+  }
+
+  .shooting-star {
+    animation: shooting-star 9s ease-in-out 2s infinite;
+  }
+
+  .shooting-star--second {
+    animation-delay: 5.5s;
+  }
+
+  .home-link:hover {
+    /* The hover lift is decorative, so keep it inside no-preference. */
+    transform: translateY(-2px);
+  }
+
+  @keyframes planet-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-13px) rotate(1deg); }
+  }
+
+  /* Preserve the original, occasional comet / shooting-star timing. */
+  @keyframes shooting-star {
+    0%, 72%, 100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-34deg);
+    }
+    76% { opacity: .85; }
+    84% { opacity: 0; transform: translate3d(170px, -65px, 0) rotate(-34deg); }
+  }
+}
+
+/* The unchecked switch turns background effects off, even without JavaScript. */
+.motion-toggle-input:not(:checked) ~ .sky .planet-wrap,
+.motion-toggle-input:not(:checked) ~ .sky .shooting-star {
+  animation-play-state: paused;
+}
+
+.motion-toggle-input:not(:checked) ~ .sky .star-layer {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* 11. Responsive layouts --------------------------------------------------- */
+@media (max-width: 760px) {
+  .shell {
+    padding-top: 24px;
+    padding-bottom: 18px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    letter-spacing: .14em;
+  }
+
+  .header-controls {
+    gap: 12px;
+  }
+
+  .motion-control {
+    font-size: 9px;
+  }
+
+  .planet-wrap {
+    top: 12%;
+    right: -95px;
+    width: 270px;
+    opacity: .42;
+  }
+
+  main {
+    padding: 112px 0 88px;
+  }
+
+  .content {
+    max-width: 570px;
+  }
+
+  .code {
+    font-size: clamp(5.2rem, 22vw, 8rem);
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .footer {
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+
+  .footer span:last-child {
+    letter-spacing: .08em;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .planet-wrap {
+    top: 17%;
+    right: -125px;
+  }
+
+  main {
+    padding-top: 84px;
+    padding-bottom: 72px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer span:last-child {
+    text-align: left;
+  }
+}
+
+/* 12. Accessibility preferences ------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  /* Static is the default in this mode; no motion is started in the first place. */
+  .star-layer {
+    transition: none;
+    transform: none !important;
+  }
+
+  .planet-wrap,
+  .shooting-star {
+    animation: none !important;
+  }
+
+  .motion-toggle-input,
+  .motion-control {
+    display: none;
+  }
+
+  .home-link {
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: #c4cee2;
+  }
+
+  .footer,
+  .detail {
+    color: #aebbd5;
+  }
+}

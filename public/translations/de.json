@@ -1,0 +1,460 @@
+{
+  "site": {
+    "header": "ORBIT / NETZWERK-KONTROLLE",
+    "footer": "ORBITALES ANTWORTSYSTEM"
+  },
+  "navigation": {
+    "home": "Zur Startseite",
+    "back": "Zurück zur vorherigen Seite"
+  },
+  "controls": {
+    "motionAria": "Hintergrundeffekte",
+    "motionLabel": "Hintergrundeffekte",
+    "languageNav": "Sprachauswahl",
+    "languageDE": "Sprache auf Deutsch umstellen",
+    "languageEN": "Sprache auf Englisch umstellen"
+  },
+  "pages": {
+    "400": {
+      "eyebrow": "ANFRAGE FEHLERHAFT",
+      "title": "Die Anfrage ist aus der Bahn geraten.",
+      "description": "Der Server konnte diese Anfrage nicht verarbeiten. Möglicherweise ist die Adresse fehlerhaft oder die Anfrage enthält ungültige Daten.",
+      "detail": "Bitte überprüfe die URL und versuche es erneut.",
+      "footer": "HTTP 400 · Ungültige Anfrage",
+      "pageTitle": "HTTP 400 · Ungültige Anfrage | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 400"
+    },
+    "401": {
+      "eyebrow": "IDENTITÄT NICHT BESTÄTIGT",
+      "title": "Für diesen Sektor ist eine Anmeldung erforderlich.",
+      "description": "Diese Ressource ist erst nach einer Anmeldung erreichbar. Melde dich an und versuche es anschließend erneut.",
+      "detail": "Deine Identität konnte nicht bestätigt werden.",
+      "footer": "HTTP 401 · Anmeldung erforderlich",
+      "pageTitle": "HTTP 401 · Anmeldung erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 401"
+    },
+    "402": {
+      "eyebrow": "ZAHLUNG ERFORDERLICH",
+      "title": "Für dieses Ziel ist eine Zahlung erforderlich.",
+      "description": "Der Zugriff auf diese Ressource ist derzeit gesperrt, bis die erforderliche Zahlung abgeschlossen wurde.",
+      "detail": "Zum Fortfahren ist eine Zahlung erforderlich.",
+      "footer": "HTTP 402 · Zahlung erforderlich",
+      "pageTitle": "HTTP 402 · Zahlung erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 402"
+    },
+    "403": {
+      "eyebrow": "ZUGRIFF BESCHRÄNKT",
+      "title": "Dieser Bereich bleibt unter Verschluss.",
+      "description": "Der Server hat die Anfrage verstanden, verweigert aber den Zugriff. Möglicherweise fehlen deinem Konto die erforderlichen Berechtigungen.",
+      "detail": "Du hast keine Berechtigung für diese Ressource.",
+      "footer": "HTTP 403 · Zugriff verweigert",
+      "pageTitle": "HTTP 403 · Zugriff verweigert | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 403"
+    },
+    "404": {
+      "eyebrow": "SIGNAL VERLOREN",
+      "title": "Diese Seite ist im All verschollen.",
+      "description": "Die gesuchte Adresse wurde nicht gefunden. Vielleicht wurde die Seite verschoben oder entfernt, oder die URL enthält einen Tippfehler.",
+      "detail": "Die Zielkoordinaten konnten nicht gefunden werden.",
+      "footer": "HTTP 404 · Seite nicht gefunden",
+      "pageTitle": "HTTP 404 · Seite nicht gefunden | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 404"
+    },
+    "405": {
+      "eyebrow": "METHODE NICHT UNTERSTÜTZT",
+      "title": "Diese Route erlaubt dieses Manöver nicht.",
+      "description": "Die verwendete Anfragemethode wird für diese Adresse nicht unterstützt. Überprüfe die ausgeführte Aktion oder wende dich an den Betreiber.",
+      "detail": "Diese Anfragemethode ist hier nicht erlaubt.",
+      "footer": "HTTP 405 · Methode nicht erlaubt",
+      "pageTitle": "HTTP 405 · Methode nicht erlaubt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 405"
+    },
+    "406": {
+      "eyebrow": "FORMAT NICHT VERFÜGBAR",
+      "title": "Wir finden kein kompatibles Übertragungsformat.",
+      "description": "Der Server kann diese Ressource nicht in einem Format bereitstellen, das dein Browser oder Client akzeptiert.",
+      "detail": "Es ist kein geeignetes Antwortformat verfügbar.",
+      "footer": "HTTP 406 · Nicht akzeptabel",
+      "pageTitle": "HTTP 406 · Nicht akzeptabel | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 406"
+    },
+    "407": {
+      "eyebrow": "PROXY-AUTHENTIFIZIERUNG",
+      "title": "Die Relaisstation benötigt deine Zugangsdaten.",
+      "description": "Der Proxy, der diese Anfrage verarbeitet, verlangt eine Anmeldung, bevor er die Verbindung weiterleiten kann.",
+      "detail": "Melde dich am Proxy an und versuche es erneut.",
+      "footer": "HTTP 407 · Proxy-Anmeldung erforderlich",
+      "pageTitle": "HTTP 407 · Proxy-Anmeldung erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 407"
+    },
+    "408": {
+      "eyebrow": "ZEITÜBERSCHREITUNG",
+      "title": "Das Signal hat zu lange gebraucht.",
+      "description": "Der Server hat die vollständige Anfrage nicht innerhalb der vorgesehenen Wartezeit erhalten.",
+      "detail": "Die Anfrage hat das Zeitlimit überschritten. Bitte versuche es erneut.",
+      "footer": "HTTP 408 · Zeitüberschreitung der Anfrage",
+      "pageTitle": "HTTP 408 · Zeitüberschreitung der Anfrage | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 408"
+    },
+    "409": {
+      "eyebrow": "STATUSKONFLIKT",
+      "title": "Zwei Übertragungen kreuzen sich.",
+      "description": "Die Anfrage steht im Widerspruch zum aktuellen Zustand dieser Ressource. Lade die Seite neu und prüfe, ob deine Änderungen noch gültig sind.",
+      "detail": "Die gewünschte Änderung kollidiert mit dem aktuellen Zustand.",
+      "footer": "HTTP 409 · Konflikt",
+      "pageTitle": "HTTP 409 · Konflikt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 409"
+    },
+    "410": {
+      "eyebrow": "ZIEL ENTFERNT",
+      "title": "Dieses Ziel wurde von der Karte entfernt.",
+      "description": "Die angeforderte Ressource ist nicht mehr verfügbar. Der Server kennt keine Weiterleitungsadresse dafür.",
+      "detail": "Diese Ressource wurde dauerhaft entfernt.",
+      "footer": "HTTP 410 · Nicht mehr verfügbar",
+      "pageTitle": "HTTP 410 · Nicht mehr verfügbar | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 410"
+    },
+    "411": {
+      "eyebrow": "LÄNGE ERFORDERLICH",
+      "title": "Der Übertragung fehlen die Maßangaben.",
+      "description": "Der Server benötigt für diese Anfrage einen gültigen Content-Length-Wert. Dieser wurde nicht übermittelt.",
+      "detail": "Die Länge der Anfrage muss angegeben werden.",
+      "footer": "HTTP 411 · Längenangabe erforderlich",
+      "pageTitle": "HTTP 411 · Längenangabe erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 411"
+    },
+    "412": {
+      "eyebrow": "VORAUSSETZUNG NICHT ERFÜLLT",
+      "title": "Eine Missionsbedingung wurde nicht erfüllt.",
+      "description": "Mindestens eine mit der Anfrage übermittelte Bedingung ist nicht erfüllt. Deshalb hat der Server die gewünschte Aktion nicht ausgeführt.",
+      "detail": "Überprüfe die Anfragebedingungen und versuche es erneut.",
+      "footer": "HTTP 412 · Vorbedingung fehlgeschlagen",
+      "pageTitle": "HTTP 412 · Vorbedingung fehlgeschlagen | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 412"
+    },
+    "413": {
+      "eyebrow": "DATENPAKET ZU GROSS",
+      "title": "Die Fracht überschreitet die Kapazität.",
+      "description": "Die Anfrage enthält mehr Daten, als der Server verarbeiten kann oder möchte.",
+      "detail": "Reduziere die Datenmenge und versuche es erneut.",
+      "footer": "HTTP 413 · Inhalt zu groß",
+      "pageTitle": "HTTP 413 · Inhalt zu groß | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 413"
+    },
+    "414": {
+      "eyebrow": "ADRESSE ZU LANG",
+      "title": "Die Koordinaten überschreiten das Navigationslimit.",
+      "description": "Die angeforderte URL ist länger als vom Server erlaubt. Kürze die Adresse oder entferne unnötige Parameter.",
+      "detail": "Die angeforderte URI ist zu lang.",
+      "footer": "HTTP 414 · URI zu lang",
+      "pageTitle": "HTTP 414 · URI zu lang | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 414"
+    },
+    "415": {
+      "eyebrow": "MEDIENTYP NICHT UNTERSTÜTZT",
+      "title": "Dieses Frachtformat kann nicht verarbeitet werden.",
+      "description": "Die Anfrage verwendet einen Medientyp, den der Server für diese Ressource oder Aktion nicht unterstützt.",
+      "detail": "Übermittle die Daten in einem unterstützten Format.",
+      "footer": "HTTP 415 · Medientyp nicht unterstützt",
+      "pageTitle": "HTTP 415 · Medientyp nicht unterstützt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 415"
+    },
+    "416": {
+      "eyebrow": "BEREICH NICHT VERFÜGBAR",
+      "title": "Der angeforderte Sektor liegt außerhalb der Karte.",
+      "description": "Der Server kann den angeforderten Teil dieser Ressource nicht bereitstellen. Der gewählte Byte-Bereich liegt möglicherweise außerhalb der verfügbaren Daten.",
+      "detail": "Überprüfe den angeforderten Bereich und versuche es erneut.",
+      "footer": "HTTP 416 · Bereich nicht erfüllbar",
+      "pageTitle": "HTTP 416 · Bereich nicht erfüllbar | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 416"
+    },
+    "417": {
+      "eyebrow": "ERWARTUNG NICHT ERFÜLLT",
+      "title": "Die erwartete Antwort ist ausgeblieben.",
+      "description": "Der Server kann die in den Anfrage-Headern angegebenen Erwartungen nicht erfüllen.",
+      "detail": "Die Anfrageerwartung konnte nicht erfüllt werden.",
+      "footer": "HTTP 417 · Erwartung fehlgeschlagen",
+      "pageTitle": "HTTP 417 · Erwartung fehlgeschlagen | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 417"
+    },
+    "418": {
+      "eyebrow": "BRÜHPROTOKOLL",
+      "title": "Dieses Gefäß ist eine Teekanne, kein Raumschiff.",
+      "description": "Der Server weigert sich, Kaffee zu kochen, denn er ist eine Teekanne – und zwar dauerhaft. Dieser Statuscode ist scherzhaft und wird nicht regulär verwendet.",
+      "detail": "An diesem Ziel kann kein Kaffee gebrüht werden.",
+      "footer": "HTTP 418 · Ich bin eine Teekanne · ungenutzt",
+      "pageTitle": "HTTP 418 · Ich bin eine Teekanne · ungenutzt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 418"
+    },
+    "421": {
+      "eyebrow": "FEHLGELEITETE ANFRAGE",
+      "title": "Dieses Signal hat die falsche Station erreicht.",
+      "description": "Die Anfrage wurde an einen Server gesendet, der für das angeforderte Ziel keine Antwort liefern kann.",
+      "detail": "Die Anfrage muss an den richtigen Server gesendet werden.",
+      "footer": "HTTP 421 · Fehlgeleitete Anfrage",
+      "pageTitle": "HTTP 421 · Fehlgeleitete Anfrage | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 421"
+    },
+    "422": {
+      "eyebrow": "INHALT NICHT VERARBEITBAR",
+      "title": "Die Nachricht ist angekommen, aber ihr Inhalt ist unklar.",
+      "description": "Der Server versteht das Format der Anfrage, kann die enthaltenen Anweisungen oder Daten jedoch nicht verarbeiten.",
+      "detail": "Überprüfe den Inhalt und korrigiere ungültige Felder.",
+      "footer": "HTTP 422 · Inhalt nicht verarbeitbar",
+      "pageTitle": "HTTP 422 · Inhalt nicht verarbeitbar | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 422"
+    },
+    "423": {
+      "eyebrow": "RESSOURCE GESPERRT",
+      "title": "Dieser Sektor ist derzeit verschlossen.",
+      "description": "Die angeforderte Ressource ist gesperrt. Sie wird möglicherweise gerade verwendet oder vorübergehend vor Änderungen geschützt.",
+      "detail": "Versuche es erneut, sobald die Ressource freigegeben wurde.",
+      "footer": "HTTP 423 · Gesperrt",
+      "pageTitle": "HTTP 423 · Gesperrt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 423"
+    },
+    "424": {
+      "eyebrow": "ABHÄNGIGKEIT FEHLGESCHLAGEN",
+      "title": "Eine verbundene Mission konnte nicht abgeschlossen werden.",
+      "description": "Die gewünschte Aktion ist fehlgeschlagen, weil eine davon abhängige Aktion nicht erfolgreich war.",
+      "detail": "Überprüfe den zugehörigen Vorgang und versuche es erneut.",
+      "footer": "HTTP 424 · Abhängigkeit fehlgeschlagen",
+      "pageTitle": "HTTP 424 · Abhängigkeit fehlgeschlagen | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 424"
+    },
+    "425": {
+      "eyebrow": "ANFRAGE ZU FRÜH",
+      "title": "Das Signal kam an, bevor die Station bereit war.",
+      "description": "Der Server verarbeitet diese Anfrage vorsichtshalber nicht, da sie eine Wiederholung einer früheren Anfrage sein könnte.",
+      "detail": "Warte kurz, bevor du die Anfrage erneut sendest.",
+      "footer": "HTTP 425 · Zu früh",
+      "pageTitle": "HTTP 425 · Zu früh | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 425"
+    },
+    "426": {
+      "eyebrow": "UPGRADE ERFORDERLICH",
+      "title": "Diese Verbindung benötigt ein neues Protokoll.",
+      "description": "Der Server verlangt einen Wechsel zu einem anderen Protokoll, bevor auf die Ressource zugegriffen werden kann.",
+      "detail": "Verwende ein unterstütztes Verbindungsprotokoll und versuche es erneut.",
+      "footer": "HTTP 426 · Upgrade erforderlich",
+      "pageTitle": "HTTP 426 · Upgrade erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 426"
+    },
+    "428": {
+      "eyebrow": "VORBEDINGUNG ERFORDERLICH",
+      "title": "Ein Bestätigungssignal fehlt.",
+      "description": "Der Server verlangt eine bedingte Anfrage, damit widersprüchliche Änderungen vermieden werden können.",
+      "detail": "Lade die Ressource neu und übermittle die erforderliche Bedingung.",
+      "footer": "HTTP 428 · Vorbedingung erforderlich",
+      "pageTitle": "HTTP 428 · Vorbedingung erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 428"
+    },
+    "429": {
+      "eyebrow": "LIMIT ERREICHT",
+      "title": "Der Kommunikationskanal ist überlastet.",
+      "description": "Von deinem Anschluss sind in kurzer Zeit zu viele Anfragen eingegangen. Warte einen Moment, bevor du es erneut versuchst.",
+      "detail": "Anfragen werden vorübergehend begrenzt.",
+      "footer": "HTTP 429 · Zu viele Anfragen",
+      "pageTitle": "HTTP 429 · Zu viele Anfragen | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 429"
+    },
+    "431": {
+      "eyebrow": "HEADER ZU GROSS",
+      "title": "Der Übertragungskopf überschreitet das Limit.",
+      "description": "Der Server kann die Anfrage nicht verarbeiten, weil ihre Header-Felder zu groß sind.",
+      "detail": "Reduziere die Größe der Anfrage-Header und versuche es erneut.",
+      "footer": "HTTP 431 · Anfrage-Header zu groß",
+      "pageTitle": "HTTP 431 · Anfrage-Header zu groß | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 431"
+    },
+    "451": {
+      "eyebrow": "RECHTLICH GESPERRT",
+      "title": "Dieses Ziel ist in dieser Region nicht verfügbar.",
+      "description": "Der Zugriff auf diese Ressource wurde aus rechtlichen Gründen gesperrt. Die Einschränkung erfolgt durch den Dienst oder eine zuständige Stelle.",
+      "detail": "Die Ressource ist aus rechtlichen Gründen nicht verfügbar.",
+      "footer": "HTTP 451 · Aus rechtlichen Gründen nicht verfügbar",
+      "pageTitle": "HTTP 451 · Aus rechtlichen Gründen nicht verfügbar | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 451"
+    },
+    "500": {
+      "eyebrow": "INTERNER SYSTEMFEHLER",
+      "title": "An Bord ist etwas schiefgelaufen.",
+      "description": "Auf dem Server ist ein unerwarteter Fehler aufgetreten. Die Anfrage konnte nicht abgeschlossen werden. Die Ursache liegt wahrscheinlich nicht an deinem Gerät.",
+      "detail": "Ein interner Fehler hat den Vorgang unterbrochen.",
+      "footer": "HTTP 500 · Interner Serverfehler",
+      "pageTitle": "HTTP 500 · Interner Serverfehler | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 500"
+    },
+    "501": {
+      "eyebrow": "FUNKTION NICHT IMPLEMENTIERT",
+      "title": "Diese Station unterstützt dieses Manöver nicht.",
+      "description": "Der Server unterstützt die Funktionalität nicht, die zur Ausführung dieser Anfrage erforderlich wäre.",
+      "detail": "Der angeforderte Vorgang ist hier nicht implementiert.",
+      "footer": "HTTP 501 · Nicht implementiert",
+      "pageTitle": "HTTP 501 · Nicht implementiert | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 501"
+    },
+    "502": {
+      "eyebrow": "UPSTREAM-SIGNAL UNGÜLTIG",
+      "title": "Die Relaisstation hat ein ungültiges Signal empfangen.",
+      "description": "Ein Server, der als Gateway oder Proxy arbeitet, hat vom vorgeschalteten Server eine ungültige Antwort erhalten.",
+      "detail": "Der vorgeschaltete Server hat ungültig geantwortet.",
+      "footer": "HTTP 502 · Bad Gateway",
+      "pageTitle": "HTTP 502 · Bad Gateway | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 502"
+    },
+    "503": {
+      "eyebrow": "SYSTEM VORÜBERGEHEND OFFLINE",
+      "title": "Diese Station ist gerade außer Betrieb.",
+      "description": "Der Dienst ist vorübergehend nicht verfügbar, etwa wegen Wartungsarbeiten oder hoher Auslastung. Bitte versuche es später erneut.",
+      "detail": "Der Dienst ist momentan nicht verfügbar.",
+      "footer": "HTTP 503 · Dienst nicht verfügbar",
+      "pageTitle": "HTTP 503 · Dienst nicht verfügbar | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 503"
+    },
+    "504": {
+      "eyebrow": "GATEWAY-ZEITÜBERSCHREITUNG",
+      "title": "Die Antwort hat den Orbit nicht rechtzeitig erreicht.",
+      "description": "Ein Gateway oder Proxy hat zu lange auf eine Antwort des vorgeschalteten Servers gewartet.",
+      "detail": "Die Antwort des vorgeschalteten Servers kam nicht rechtzeitig.",
+      "footer": "HTTP 504 · Gateway-Zeitüberschreitung",
+      "pageTitle": "HTTP 504 · Gateway-Zeitüberschreitung | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 504"
+    },
+    "505": {
+      "eyebrow": "HTTP-VERSION NICHT UNTERSTÜTZT",
+      "title": "Diese Station spricht diese Protokollversion nicht.",
+      "description": "Der Server unterstützt die in dieser Anfrage verwendete HTTP-Protokollversion nicht.",
+      "detail": "Verwende eine unterstützte HTTP-Version und versuche es erneut.",
+      "footer": "HTTP 505 · HTTP-Version nicht unterstützt",
+      "pageTitle": "HTTP 505 · HTTP-Version nicht unterstützt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 505"
+    },
+    "506": {
+      "eyebrow": "VARIANTEN-AUSHANDLUNG FEHLERHAFT",
+      "title": "Die Antwortwege führen im Kreis.",
+      "description": "Bei der transparenten Inhaltsaushandlung ist ein Konfigurationsfehler aufgetreten. Die ausgewählte Variante verweist zurück auf den Aushandlungsprozess.",
+      "detail": "Der Server konnte keine gültige Darstellung auswählen.",
+      "footer": "HTTP 506 · Variante verhandelt erneut",
+      "pageTitle": "HTTP 506 · Variante verhandelt erneut | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 506"
+    },
+    "507": {
+      "eyebrow": "SPEICHERKAPAZITÄT ERREICHT",
+      "title": "Im Frachtraum ist nicht genügend Platz.",
+      "description": "Der Server kann die für die Anfrage benötigten Daten nicht speichern, weil der verfügbare Speicherplatz ausgeschöpft ist.",
+      "detail": "Schaffe Speicherplatz und versuche es erneut.",
+      "footer": "HTTP 507 · Nicht genügend Speicherplatz",
+      "pageTitle": "HTTP 507 · Nicht genügend Speicherplatz | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 507"
+    },
+    "508": {
+      "eyebrow": "ENDLOSSCHLEIFE ERKANNT",
+      "title": "Die Route führt immer wieder zum selben Punkt.",
+      "description": "Der Server hat bei der Verarbeitung eine Endlosschleife erkannt. Häufig liegt die Ursache in einer fehlerhaften Konfiguration oder Weiterleitung.",
+      "detail": "Die Anfrage konnte wegen einer Schleife nicht abgeschlossen werden.",
+      "footer": "HTTP 508 · Endlosschleife erkannt",
+      "pageTitle": "HTTP 508 · Endlosschleife erkannt | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 508"
+    },
+    "509": {
+      "eyebrow": "BANDWIDTH-LIMIT ERREICHT",
+      "title": "Die Übertragungskapazität ist ausgeschöpft.",
+      "description": "Der Hosting-Dienst hat ein festgelegtes Bandbreitenlimit erreicht. Dieser Statuscode ist eine anbieterspezifische Erweiterung und kein regulärer HTTP-Standardcode.",
+      "detail": "Das verfügbare Bandbreitenlimit wurde erreicht.",
+      "footer": "HTTP 509 · Bandbreitenlimit überschritten",
+      "pageTitle": "HTTP 509 · Bandbreitenlimit überschritten | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 509"
+    },
+    "510": {
+      "eyebrow": "ERWEITERUNG ERFORDERLICH",
+      "title": "Die Anfrage benötigt eine Erweiterung, die diese Station nicht anbietet.",
+      "description": "Der Server benötigt zusätzliche Erweiterungen, um die Anfrage auszuführen. Dieser Statuscode ist veraltet und wird hier nur aus Kompatibilitätsgründen geführt.",
+      "detail": "Die erforderliche Protokollerweiterung ist nicht verfügbar.",
+      "footer": "HTTP 510 · Nicht erweitert · veraltet",
+      "pageTitle": "HTTP 510 · Nicht erweitert · veraltet | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 510"
+    },
+    "511": {
+      "eyebrow": "NETZWERK-AUTHENTIFIZIERUNG",
+      "title": "Das Netzwerk verlangt einen weiteren Kontrollpunkt.",
+      "description": "Du musst dich authentifizieren, um Zugriff auf das Netzwerk zu erhalten. Das kommt häufig bei öffentlichem WLAN oder Captive Portals vor.",
+      "detail": "Schließe die Netzwerkanmeldung ab und versuche es erneut.",
+      "footer": "HTTP 511 · Netzwerkanmeldung erforderlich",
+      "pageTitle": "HTTP 511 · Netzwerkanmeldung erforderlich | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 511"
+    },
+    "520": {
+      "eyebrow": "UNBEKANNTER ORIGIN-FEHLER",
+      "title": "Die Ursprungsstation sendet ein unbekanntes Signal.",
+      "description": "Ein Proxy oder Edge-Netzwerk hat vom Ursprungsserver eine leere, ungültige oder unerwartete Antwort erhalten. Dies ist ein anbieterspezifischer Statuscode.",
+      "detail": "Der Ursprungsserver hat keine verwertbare Antwort geliefert.",
+      "footer": "HTTP 520 · Unbekannter Origin-Fehler · anbieterspezifisch",
+      "pageTitle": "HTTP 520 · Unbekannter Origin-Fehler · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 520"
+    },
+    "521": {
+      "eyebrow": "ORIGIN-SERVER OFFLINE",
+      "title": "Die Ursprungsstation antwortet nicht.",
+      "description": "Der Edge-Dienst konnte keine Verbindung herstellen, weil der Ursprungsserver sie abgelehnt hat oder offline ist. Dies ist ein anbieterspezifischer Statuscode.",
+      "detail": "Prüfe, ob der Ursprungsserver läuft und erreichbar ist.",
+      "footer": "HTTP 521 · Webserver nicht erreichbar · anbieterspezifisch",
+      "pageTitle": "HTTP 521 · Webserver nicht erreichbar · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 521"
+    },
+    "522": {
+      "eyebrow": "ORIGIN-VERBINDUNG ZEITÜBERSCHRITTEN",
+      "title": "Die Ursprungsstation hat nicht rechtzeitig geantwortet.",
+      "description": "Der Edge-Dienst konnte den Ursprungsserver erreichen, aber die Verbindung lief vor Eingang einer Antwort in ein Zeitlimit. Dies ist ein anbieterspezifischer Statuscode.",
+      "detail": "Die Verbindung zum Ursprungsserver hat das Zeitlimit überschritten.",
+      "footer": "HTTP 522 · Verbindungszeitüberschreitung · anbieterspezifisch",
+      "pageTitle": "HTTP 522 · Verbindungszeitüberschreitung · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 522"
+    },
+    "523": {
+      "eyebrow": "ORIGIN NICHT ERREICHBAR",
+      "title": "Die Ursprungsstation ist außer Reichweite.",
+      "description": "Der Edge-Dienst kann den Ursprungsserver nicht erreichen. Prüfe DNS, Routing, Firewall-Regeln und den Zustand des Ursprungsservers.",
+      "detail": "Der Ursprungsserver ist derzeit nicht erreichbar.",
+      "footer": "HTTP 523 · Origin nicht erreichbar · anbieterspezifisch",
+      "pageTitle": "HTTP 523 · Origin nicht erreichbar · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 523"
+    },
+    "524": {
+      "eyebrow": "ORIGIN-ANTWORT ZEITÜBERSCHRITTEN",
+      "title": "Die Ursprungsstation hat zu lange gebraucht.",
+      "description": "Der Ursprungsserver hat die Verbindung angenommen, aber innerhalb des erlaubten Zeitraums keine HTTP-Antwort gesendet. Dies ist ein anbieterspezifischer Statuscode.",
+      "detail": "Die Antwort des Ursprungsservers kam nicht rechtzeitig.",
+      "footer": "HTTP 524 · Zeitüberschreitung · anbieterspezifisch",
+      "pageTitle": "HTTP 524 · Zeitüberschreitung · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 524"
+    },
+    "525": {
+      "eyebrow": "TLS-HANDSHAKE FEHLGESCHLAGEN",
+      "title": "Die sichere Verbindung konnte nicht aufgebaut werden.",
+      "description": "Der Edge-Dienst und der Ursprungsserver konnten den TLS-Handshake nicht abschließen. Prüfe das Zertifikat und die TLS-Konfiguration des Ursprungsservers.",
+      "detail": "Der Aufbau der sicheren Verbindung ist fehlgeschlagen.",
+      "footer": "HTTP 525 · SSL-Handshake fehlgeschlagen · anbieterspezifisch",
+      "pageTitle": "HTTP 525 · SSL-Handshake fehlgeschlagen · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 525"
+    },
+    "526": {
+      "eyebrow": "UNGÜLTIGES ORIGIN-ZERTIFIKAT",
+      "title": "Dem Zertifikat der Ursprungsstation kann nicht vertraut werden.",
+      "description": "Der Edge-Dienst hat das vom Ursprungsserver vorgelegte Zertifikat abgelehnt. Prüfe Gültigkeit, Hostname und Zertifikatskette.",
+      "detail": "Das Origin-Zertifikat ist ungültig oder kann nicht überprüft werden.",
+      "footer": "HTTP 526 · Ungültiges SSL-Zertifikat · anbieterspezifisch",
+      "pageTitle": "HTTP 526 · Ungültiges SSL-Zertifikat · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 526"
+    },
+    "530": {
+      "eyebrow": "ORIGIN-DNS-FEHLER",
+      "title": "Die Koordinaten des Ursprungsservers konnten nicht aufgelöst werden.",
+      "description": "Der Anbieter konnte den DNS-Namen des Ursprungsservers nicht auflösen. Prüfe die DNS-Einträge und den beim Anbieter hinterlegten Hostnamen.",
+      "detail": "Der Hostname des Ursprungsservers konnte nicht aufgelöst werden.",
+      "footer": "HTTP 530 · Origin-DNS-Fehler · anbieterspezifisch",
+      "pageTitle": "HTTP 530 · Origin-DNS-Fehler · anbieterspezifisch | Orbit Space",
+      "codeLabel": "HTTP-Statuscode 530"
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "site": {
+    "header": "ORBIT / NETWORK CONTROL",
+    "footer": "ORBITAL RESPONSE SYSTEM"
+  },
+  "navigation": {
+    "home": "Go to homepage",
+    "back": "Back to previous page"
+  },
+  "controls": {
+    "motionAria": "Background effects",
+    "motionLabel": "Background effects",
+    "languageNav": "Language selection",
+    "languageDE": "Switch language to German",
+    "languageEN": "Switch language to English"
+  },
+  "pages": {
+    "400": {
+      "eyebrow": "REQUEST MALFORMED",
+      "title": "The request went off course.",
+      "description": "The server could not process this request. The address may be malformed or the request may contain invalid data.",
+      "detail": "Check the URL and try again.",
+      "footer": "HTTP 400 · Bad request",
+      "pageTitle": "HTTP 400 · Bad request | Orbit Space",
+      "codeLabel": "HTTP status code 400"
+    },
+    "401": {
+      "eyebrow": "IDENTITY NOT VERIFIED",
+      "title": "Authentication is required for this sector.",
+      "description": "This resource requires you to sign in before it can be accessed. Authenticate, then try again.",
+      "detail": "Your identity could not be verified.",
+      "footer": "HTTP 401 · Unauthorized",
+      "pageTitle": "HTTP 401 · Unauthorized | Orbit Space",
+      "codeLabel": "HTTP status code 401"
+    },
+    "402": {
+      "eyebrow": "PAYMENT REQUIRED",
+      "title": "This destination requires payment.",
+      "description": "Access to this resource is currently restricted until the required payment has been completed.",
+      "detail": "Payment is required to continue.",
+      "footer": "HTTP 402 · Payment required",
+      "pageTitle": "HTTP 402 · Payment required | Orbit Space",
+      "codeLabel": "HTTP status code 402"
+    },
+    "403": {
+      "eyebrow": "ACCESS RESTRICTED",
+      "title": "This area is off limits.",
+      "description": "The server understood the request but refused access. Your account may not have the required permissions.",
+      "detail": "You do not have permission to access this resource.",
+      "footer": "HTTP 403 · Forbidden",
+      "pageTitle": "HTTP 403 · Forbidden | Orbit Space",
+      "codeLabel": "HTTP status code 403"
+    },
+    "404": {
+      "eyebrow": "SIGNAL LOST",
+      "title": "This page is lost in space.",
+      "description": "The address could not be found. The page may have moved, been removed, or the URL may contain a typo.",
+      "detail": "The requested coordinates could not be located.",
+      "footer": "HTTP 404 · Page not found",
+      "pageTitle": "HTTP 404 · Page not found | Orbit Space",
+      "codeLabel": "HTTP status code 404"
+    },
+    "405": {
+      "eyebrow": "METHOD NOT SUPPORTED",
+      "title": "This route does not accept that manoeuvre.",
+      "description": "The request method is not supported for this address. Check the action you tried to perform or contact the site administrator.",
+      "detail": "The requested method is not allowed here.",
+      "footer": "HTTP 405 · Method not allowed",
+      "pageTitle": "HTTP 405 · Method not allowed | Orbit Space",
+      "codeLabel": "HTTP status code 405"
+    },
+    "406": {
+      "eyebrow": "NO ACCEPTABLE FORMAT",
+      "title": "We cannot find a compatible transmission format.",
+      "description": "The server cannot provide this resource in a format accepted by your browser or client.",
+      "detail": "No acceptable response format is available.",
+      "footer": "HTTP 406 · Not acceptable",
+      "pageTitle": "HTTP 406 · Not acceptable | Orbit Space",
+      "codeLabel": "HTTP status code 406"
+    },
+    "407": {
+      "eyebrow": "PROXY AUTHENTICATION",
+      "title": "The relay station needs your credentials.",
+      "description": "The proxy handling this request requires authentication before it can forward your connection.",
+      "detail": "Authenticate with the proxy and try again.",
+      "footer": "HTTP 407 · Proxy authentication required",
+      "pageTitle": "HTTP 407 · Proxy authentication required | Orbit Space",
+      "codeLabel": "HTTP status code 407"
+    },
+    "408": {
+      "eyebrow": "REQUEST TIMED OUT",
+      "title": "The signal took too long to arrive.",
+      "description": "The server did not receive the complete request within the time it was prepared to wait.",
+      "detail": "The request timed out. Please try again.",
+      "footer": "HTTP 408 · Request timeout",
+      "pageTitle": "HTTP 408 · Request timeout | Orbit Space",
+      "codeLabel": "HTTP status code 408"
+    },
+    "409": {
+      "eyebrow": "STATE CONFLICT",
+      "title": "Two transmissions are crossing paths.",
+      "description": "The request conflicts with the current state of this resource. Refresh the page and check whether your changes are still valid.",
+      "detail": "The requested change conflicts with the current state.",
+      "footer": "HTTP 409 · Conflict",
+      "pageTitle": "HTTP 409 · Conflict | Orbit Space",
+      "codeLabel": "HTTP status code 409"
+    },
+    "410": {
+      "eyebrow": "DESTINATION REMOVED",
+      "title": "This destination has left the map.",
+      "description": "The requested resource is no longer available and the server has no forwarding address for it.",
+      "detail": "This resource has been permanently removed.",
+      "footer": "HTTP 410 · Gone",
+      "pageTitle": "HTTP 410 · Gone | Orbit Space",
+      "codeLabel": "HTTP status code 410"
+    },
+    "411": {
+      "eyebrow": "LENGTH REQUIRED",
+      "title": "The transmission is missing its measurements.",
+      "description": "The server requires a valid Content-Length value for this request, but it was not provided.",
+      "detail": "The request length must be specified.",
+      "footer": "HTTP 411 · Length required",
+      "pageTitle": "HTTP 411 · Length required | Orbit Space",
+      "codeLabel": "HTTP status code 411"
+    },
+    "412": {
+      "eyebrow": "PRECONDITION FAILED",
+      "title": "A mission condition was not met.",
+      "description": "One or more conditions supplied with the request evaluated to false, so the server did not perform the requested action.",
+      "detail": "Review the request conditions and try again.",
+      "footer": "HTTP 412 · Precondition failed",
+      "pageTitle": "HTTP 412 · Precondition failed | Orbit Space",
+      "codeLabel": "HTTP status code 412"
+    },
+    "413": {
+      "eyebrow": "PAYLOAD TOO LARGE",
+      "title": "The cargo exceeds the ship limit.",
+      "description": "The request contains more data than the server is willing or able to process.",
+      "detail": "Reduce the amount of data and try again.",
+      "footer": "HTTP 413 · Content too large",
+      "pageTitle": "HTTP 413 · Content too large | Orbit Space",
+      "codeLabel": "HTTP status code 413"
+    },
+    "414": {
+      "eyebrow": "ADDRESS TOO LONG",
+      "title": "The coordinates exceed the navigation limit.",
+      "description": "The requested URL is longer than the server allows. Shorten the address or remove unnecessary parameters.",
+      "detail": "The requested URI is too long.",
+      "footer": "HTTP 414 · URI too long",
+      "pageTitle": "HTTP 414 · URI too long | Orbit Space",
+      "codeLabel": "HTTP status code 414"
+    },
+    "415": {
+      "eyebrow": "UNSUPPORTED MEDIA",
+      "title": "This cargo format cannot be processed.",
+      "description": "The request uses a media type that the server does not support for this resource or operation.",
+      "detail": "Send the data in a supported format.",
+      "footer": "HTTP 415 · Unsupported media type",
+      "pageTitle": "HTTP 415 · Unsupported media type | Orbit Space",
+      "codeLabel": "HTTP status code 415"
+    },
+    "416": {
+      "eyebrow": "RANGE NOT AVAILABLE",
+      "title": "The requested sector is outside the mapped range.",
+      "description": "The server cannot provide the requested portion of this resource. The selected byte range may be outside the available data.",
+      "detail": "Check the requested range and try again.",
+      "footer": "HTTP 416 · Range not satisfiable",
+      "pageTitle": "HTTP 416 · Range not satisfiable | Orbit Space",
+      "codeLabel": "HTTP status code 416"
+    },
+    "417": {
+      "eyebrow": "EXPECTATION FAILED",
+      "title": "The expected response never arrived.",
+      "description": "The server cannot meet the expectations stated in the request headers.",
+      "detail": "The request expectation could not be fulfilled.",
+      "footer": "HTTP 417 · Expectation failed",
+      "pageTitle": "HTTP 417 · Expectation failed | Orbit Space",
+      "codeLabel": "HTTP status code 417"
+    },
+    "418": {
+      "eyebrow": "BREWING PROTOCOL",
+      "title": "This vessel is a teapot, not a spacecraft.",
+      "description": "The server refuses to brew coffee because it is, permanently and quite emphatically, a teapot. This is a playful, unused status code.",
+      "detail": "No coffee can be brewed at this destination.",
+      "footer": "HTTP 418 · I’m a teapot · unused",
+      "pageTitle": "HTTP 418 · I’m a teapot · unused | Orbit Space",
+      "codeLabel": "HTTP status code 418"
+    },
+    "421": {
+      "eyebrow": "MISDIRECTED REQUEST",
+      "title": "This signal reached the wrong station.",
+      "description": "The request was sent to a server that cannot produce a response for the requested destination.",
+      "detail": "The request must be sent to the correct server.",
+      "footer": "HTTP 421 · Misdirected request",
+      "pageTitle": "HTTP 421 · Misdirected request | Orbit Space",
+      "codeLabel": "HTTP status code 421"
+    },
+    "422": {
+      "eyebrow": "CONTENT NOT PROCESSABLE",
+      "title": "The message arrived, but its meaning is unclear.",
+      "description": "The server understands the request format, but cannot process the instructions or data it contains.",
+      "detail": "Review the content and correct any invalid fields.",
+      "footer": "HTTP 422 · Unprocessable content",
+      "pageTitle": "HTTP 422 · Unprocessable content | Orbit Space",
+      "codeLabel": "HTTP status code 422"
+    },
+    "423": {
+      "eyebrow": "RESOURCE LOCKED",
+      "title": "This sector is currently locked.",
+      "description": "The requested resource is locked. It may be in use or temporarily protected from changes.",
+      "detail": "Try again after the resource has been unlocked.",
+      "footer": "HTTP 423 · Locked",
+      "pageTitle": "HTTP 423 · Locked | Orbit Space",
+      "codeLabel": "HTTP status code 423"
+    },
+    "424": {
+      "eyebrow": "DEPENDENCY FAILED",
+      "title": "A linked mission could not be completed.",
+      "description": "The requested action failed because it depended on another action that did not succeed.",
+      "detail": "Check the related operation and try again.",
+      "footer": "HTTP 424 · Failed dependency",
+      "pageTitle": "HTTP 424 · Failed dependency | Orbit Space",
+      "codeLabel": "HTTP status code 424"
+    },
+    "425": {
+      "eyebrow": "REQUEST TOO EARLY",
+      "title": "The signal arrived before the station was ready.",
+      "description": "The server is unwilling to process this request because it may be a replay of an earlier request.",
+      "detail": "Wait briefly before sending the request again.",
+      "footer": "HTTP 425 · Too early",
+      "pageTitle": "HTTP 425 · Too early | Orbit Space",
+      "codeLabel": "HTTP status code 425"
+    },
+    "426": {
+      "eyebrow": "UPGRADE REQUIRED",
+      "title": "This connection needs a new protocol.",
+      "description": "The server requires the client to switch to a different protocol before the resource can be accessed.",
+      "detail": "Use a supported connection protocol and try again.",
+      "footer": "HTTP 426 · Upgrade required",
+      "pageTitle": "HTTP 426 · Upgrade required | Orbit Space",
+      "codeLabel": "HTTP status code 426"
+    },
+    "428": {
+      "eyebrow": "PRECONDITION REQUIRED",
+      "title": "A confirmation signal is missing.",
+      "description": "The server requires this request to be conditional so that conflicting updates can be avoided.",
+      "detail": "Reload the resource and include the required condition.",
+      "footer": "HTTP 428 · Precondition required",
+      "pageTitle": "HTTP 428 · Precondition required | Orbit Space",
+      "codeLabel": "HTTP status code 428"
+    },
+    "429": {
+      "eyebrow": "RATE LIMIT REACHED",
+      "title": "The communication channel is overloaded.",
+      "description": "Too many requests have arrived from your connection in a short period. Wait a little before trying again.",
+      "detail": "Requests are being temporarily rate limited.",
+      "footer": "HTTP 429 · Too many requests",
+      "pageTitle": "HTTP 429 · Too many requests | Orbit Space",
+      "codeLabel": "HTTP status code 429"
+    },
+    "431": {
+      "eyebrow": "HEADERS TOO LARGE",
+      "title": "The transmission header exceeds the limit.",
+      "description": "The server cannot process the request because its header fields are too large.",
+      "detail": "Reduce the size of the request headers and try again.",
+      "footer": "HTTP 431 · Request header fields too large",
+      "pageTitle": "HTTP 431 · Request header fields too large | Orbit Space",
+      "codeLabel": "HTTP status code 431"
+    },
+    "451": {
+      "eyebrow": "ACCESS RESTRICTED BY LAW",
+      "title": "This destination is unavailable in this region.",
+      "description": "Access to this resource has been blocked for legal reasons. The restriction is imposed by the service or an applicable authority.",
+      "detail": "The resource is unavailable for legal reasons.",
+      "footer": "HTTP 451 · Unavailable for legal reasons",
+      "pageTitle": "HTTP 451 · Unavailable for legal reasons | Orbit Space",
+      "codeLabel": "HTTP status code 451"
+    },
+    "500": {
+      "eyebrow": "INTERNAL SYSTEM FAILURE",
+      "title": "Something went wrong on board.",
+      "description": "The server encountered an unexpected condition and could not complete the request. The issue is not likely to be caused by your device.",
+      "detail": "An internal error interrupted the operation.",
+      "footer": "HTTP 500 · Internal server error",
+      "pageTitle": "HTTP 500 · Internal server error | Orbit Space",
+      "codeLabel": "HTTP status code 500"
+    },
+    "501": {
+      "eyebrow": "CAPABILITY NOT IMPLEMENTED",
+      "title": "This station does not support that manoeuvre.",
+      "description": "The server does not support the functionality required to fulfil this request.",
+      "detail": "The requested operation is not implemented here.",
+      "footer": "HTTP 501 · Not implemented",
+      "pageTitle": "HTTP 501 · Not implemented | Orbit Space",
+      "codeLabel": "HTTP status code 501"
+    },
+    "502": {
+      "eyebrow": "UPSTREAM SIGNAL INVALID",
+      "title": "The relay station returned an invalid signal.",
+      "description": "A server acting as a gateway or proxy received an invalid response from the upstream server.",
+      "detail": "The upstream server returned an invalid response.",
+      "footer": "HTTP 502 · Bad gateway",
+      "pageTitle": "HTTP 502 · Bad gateway | Orbit Space",
+      "codeLabel": "HTTP status code 502"
+    },
+    "503": {
+      "eyebrow": "SYSTEM TEMPORARILY OFFLINE",
+      "title": "This station is temporarily out of service.",
+      "description": "The service is temporarily unavailable, for example because of maintenance or high demand. Please try again later.",
+      "detail": "The service is not available right now.",
+      "footer": "HTTP 503 · Service unavailable",
+      "pageTitle": "HTTP 503 · Service unavailable | Orbit Space",
+      "codeLabel": "HTTP status code 503"
+    },
+    "504": {
+      "eyebrow": "GATEWAY TIMEOUT",
+      "title": "The reply did not reach orbit in time.",
+      "description": "A gateway or proxy waited too long for a response from the upstream server.",
+      "detail": "The upstream response exceeded the time limit.",
+      "footer": "HTTP 504 · Gateway timeout",
+      "pageTitle": "HTTP 504 · Gateway timeout | Orbit Space",
+      "codeLabel": "HTTP status code 504"
+    },
+    "505": {
+      "eyebrow": "HTTP VERSION NOT SUPPORTED",
+      "title": "This station does not speak that protocol version.",
+      "description": "The server does not support the HTTP protocol version used in this request.",
+      "detail": "Use a supported HTTP version and try again.",
+      "footer": "HTTP 505 · HTTP version not supported",
+      "pageTitle": "HTTP 505 · HTTP version not supported | Orbit Space",
+      "codeLabel": "HTTP status code 505"
+    },
+    "506": {
+      "eyebrow": "VARIANT NEGOTIATION ERROR",
+      "title": "The response routes are in a loop.",
+      "description": "A server configuration error occurred during transparent content negotiation. The selected variant points back to the negotiation process.",
+      "detail": "The server could not select a valid representation.",
+      "footer": "HTTP 506 · Variant also negotiates",
+      "pageTitle": "HTTP 506 · Variant also negotiates | Orbit Space",
+      "codeLabel": "HTTP status code 506"
+    },
+    "507": {
+      "eyebrow": "STORAGE CAPACITY REACHED",
+      "title": "There is not enough room in the cargo bay.",
+      "description": "The server cannot store the data needed to complete the request because the available storage capacity has been exhausted.",
+      "detail": "Free up storage space and try again.",
+      "footer": "HTTP 507 · Insufficient storage",
+      "pageTitle": "HTTP 507 · Insufficient storage | Orbit Space",
+      "codeLabel": "HTTP status code 507"
+    },
+    "508": {
+      "eyebrow": "LOOP DETECTED",
+      "title": "The route keeps returning to itself.",
+      "description": "The server detected an infinite loop while processing the request, often caused by a configuration or routing problem.",
+      "detail": "The request could not be completed because of a loop.",
+      "footer": "HTTP 508 · Loop detected",
+      "pageTitle": "HTTP 508 · Loop detected | Orbit Space",
+      "codeLabel": "HTTP status code 508"
+    },
+    "509": {
+      "eyebrow": "BANDWIDTH LIMIT REACHED",
+      "title": "The transmission capacity is exhausted.",
+      "description": "The hosting service has reached a configured bandwidth limit. This is a provider-specific status code, not a standard HTTP status.",
+      "detail": "The available bandwidth limit has been reached.",
+      "footer": "HTTP 509 · Bandwidth limit exceeded",
+      "pageTitle": "HTTP 509 · Bandwidth limit exceeded | Orbit Space",
+      "codeLabel": "HTTP status code 509"
+    },
+    "510": {
+      "eyebrow": "EXTENSION REQUIRED",
+      "title": "The request needs an extension this station does not provide.",
+      "description": "The server requires further extensions to fulfil the request. This status code is obsolete and is retained here for compatibility reference.",
+      "detail": "The required protocol extension is unavailable.",
+      "footer": "HTTP 510 · Not extended · obsolete",
+      "pageTitle": "HTTP 510 · Not extended · obsolete | Orbit Space",
+      "codeLabel": "HTTP status code 510"
+    },
+    "511": {
+      "eyebrow": "NETWORK AUTHENTICATION",
+      "title": "The network requires another checkpoint.",
+      "description": "You need to authenticate to gain access to the network. This often happens on public Wi-Fi networks or captive portals.",
+      "detail": "Complete the network sign-in and try again.",
+      "footer": "HTTP 511 · Network authentication required",
+      "pageTitle": "HTTP 511 · Network authentication required | Orbit Space",
+      "codeLabel": "HTTP status code 511"
+    },
+    "520": {
+      "eyebrow": "UNKNOWN ORIGIN ERROR",
+      "title": "The origin station sent an unknown signal.",
+      "description": "A proxy or edge network received an empty, invalid, or unexpected response from the origin server. This is a provider-specific status.",
+      "detail": "The origin server did not provide a usable response.",
+      "footer": "HTTP 520 · Unknown origin error · provider-specific",
+      "pageTitle": "HTTP 520 · Unknown origin error · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 520"
+    },
+    "521": {
+      "eyebrow": "ORIGIN SERVER OFFLINE",
+      "title": "The origin station is not responding.",
+      "description": "The edge service could not establish a connection because the origin server refused it or is offline. This is a provider-specific status.",
+      "detail": "Check whether the origin server is running and reachable.",
+      "footer": "HTTP 521 · Web server is down · provider-specific",
+      "pageTitle": "HTTP 521 · Web server is down · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 521"
+    },
+    "522": {
+      "eyebrow": "ORIGIN CONNECTION TIMEOUT",
+      "title": "The origin station did not answer in time.",
+      "description": "The edge service connected to the origin server, but the connection timed out before a response was received. This is a provider-specific status.",
+      "detail": "The connection to the origin server timed out.",
+      "footer": "HTTP 522 · Connection timed out · provider-specific",
+      "pageTitle": "HTTP 522 · Connection timed out · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 522"
+    },
+    "523": {
+      "eyebrow": "ORIGIN UNREACHABLE",
+      "title": "The origin station is beyond reach.",
+      "description": "The edge service cannot reach the origin server. Check DNS, routing, firewall rules, and the origin server status.",
+      "detail": "The origin server is currently unreachable.",
+      "footer": "HTTP 523 · Origin is unreachable · provider-specific",
+      "pageTitle": "HTTP 523 · Origin is unreachable · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 523"
+    },
+    "524": {
+      "eyebrow": "ORIGIN RESPONSE TIMEOUT",
+      "title": "The origin station took too long to respond.",
+      "description": "The origin server accepted the connection but did not send an HTTP response within the allowed time. This is a provider-specific status.",
+      "detail": "The origin response exceeded the time limit.",
+      "footer": "HTTP 524 · A timeout occurred · provider-specific",
+      "pageTitle": "HTTP 524 · A timeout occurred · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 524"
+    },
+    "525": {
+      "eyebrow": "TLS HANDSHAKE FAILED",
+      "title": "The secure connection could not be established.",
+      "description": "The edge service and origin server could not complete the TLS handshake. Check the origin certificate and TLS configuration.",
+      "detail": "The secure connection setup failed.",
+      "footer": "HTTP 525 · SSL handshake failed · provider-specific",
+      "pageTitle": "HTTP 525 · SSL handshake failed · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 525"
+    },
+    "526": {
+      "eyebrow": "INVALID ORIGIN CERTIFICATE",
+      "title": "The origin certificate could not be trusted.",
+      "description": "The edge service rejected the certificate presented by the origin server. Check its validity, hostname, and certificate chain.",
+      "detail": "The origin certificate is invalid or cannot be verified.",
+      "footer": "HTTP 526 · Invalid SSL certificate · provider-specific",
+      "pageTitle": "HTTP 526 · Invalid SSL certificate · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 526"
+    },
+    "530": {
+      "eyebrow": "ORIGIN DNS ERROR",
+      "title": "The origin coordinates could not be resolved.",
+      "description": "The provider could not resolve the DNS name of the origin server. Check the DNS records and the hostname configured at the provider.",
+      "detail": "The origin hostname could not be resolved.",
+      "footer": "HTTP 530 · Origin DNS error · provider-specific",
+      "pageTitle": "HTTP 530 · Origin DNS error · provider-specific | Orbit Space",
+      "codeLabel": "HTTP status code 530"
+    }
+  }
+}
