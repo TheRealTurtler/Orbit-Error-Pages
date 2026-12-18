@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b18">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
   <meta name="robots" content="noindex, nofollow">
   <title data-i18n="pages.426.pageTitle">HTTP 426 · Upgrade required | Orbit Space</title>
   <link rel="stylesheet" href="__ORBIT_ERROR_URL__css/error-pages.css">
@@ -12,7 +14,7 @@
   <script src="__ORBIT_ERROR_URL__js/space-effects.js" defer></script>
 </head>
 <body>
-  <!-- This native switch can pause CSS animations even when JavaScript is unavailable. -->
+  <!-- Native switch keeps the background effects controllable without JavaScript. -->
   <input
     class="motion-toggle-input"
     id="motion-toggle"
@@ -23,7 +25,7 @@
     data-i18n-aria-label="controls.motionAria"
   >
 
-  <!-- Decorative space scene. All three star layers move at different depths. -->
+  <!-- Decorative space scene: three parallax star layers and the existing comets. -->
   <div class="sky" aria-hidden="true">
     <div class="star-layer star-layer--far" data-parallax-depth="1"></div>
     <div class="star-layer star-layer--middle" data-parallax-depth="2"></div>
@@ -78,7 +80,7 @@
         </p>
 
         <div class="actions">
-          <!-- A useful, working homepage link remains if every script fails. -->
+          <!-- A working homepage link remains if JavaScript or translations fail. -->
           <a class="home-link" href="/" data-navigation-link>
             <span class="button-label" data-i18n="navigation.home">Go to homepage</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
