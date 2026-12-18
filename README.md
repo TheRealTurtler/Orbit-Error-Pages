@@ -1,8 +1,16 @@
+[![Deploy gallery to GitHub Pages](https://github.com/TheRealTurtler/Orbit-Error-Pages/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/TheRealTurtler/Orbit-Error-Pages/actions/workflows/deploy-pages.yml)
+
 # Orbit Space — Apache Error Pages
 
 A bilingual collection of space-themed HTTP error pages for Apache HTTP Server 2.4. The project provides a consistent set of static HTML error pages, a public gallery, lightweight browser-side localization, and a Python-based generator.
 
 The pages share one stylesheet, use local JavaScript and JSON files, and require no Docker, backend service, CDN, web font, or third-party runtime library.
+
+## Preview
+
+Explore the live demo of Orbit Error Pages:
+
+[**→ View Live Demo ←**](https://therealturtler.github.io/Orbit-Error-Pages/)
 
 ## Screenshots
 
