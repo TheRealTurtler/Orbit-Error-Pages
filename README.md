@@ -1,31 +1,33 @@
 # Orbit Space — Apache Error Pages
 
-A bilingual (English/German) collection of space-themed HTTP error pages for Apache. The pages are static HTML with one shared stylesheet and small local JavaScript files. No Docker, backend, CDN, web fonts, or third-party runtime dependencies are required.
+A bilingual (English/German) collection of space-themed HTTP error pages for Apache 2.4. The pages are static HTML with one shared stylesheet and small local JavaScript files. No Docker, backend, CDN, web fonts, build framework, or third-party runtime dependency is required.
 
-The individual error pages are generated from one HTML template and a selected error translation file. The gallery and error pages use separate localization modules and separate translation dictionaries, so each page loads only the text it needs.
+The project includes a public gallery, reusable HTML templates, JSON translations, and a Python-based generator. A small Bash wrapper checks for Python 3 and starts the generator.
 
 ## Features
 
-- 49 standalone error pages (standard HTTP status codes plus selected legacy and provider-specific codes).
-- English HTML fallback by default; optional German fallback generation.
-- Separate English/German dictionaries for error pages and the public gallery.
-- Shared, commented CSS stylesheet.
-- Optional pointer parallax with three star layers.
-- Occasional comets / shooting stars.
-- Background-effects switch and reduced-motion support.
+- 49 generated HTTP error pages, including standard, legacy, and provider-specific codes.
+- One shared HTML template for all individual error pages.
+- A gallery generated from the actual files in `public/errors/`.
+- No duplicated status-code descriptions: the gallery reads labels and titles from the error-page translation files.
+- Separate English and German dictionaries for error pages and gallery interface copy.
+- Only the selected language is requested on initial load. The other language is fetched only after a manual language switch.
+- English static HTML fallback by default; use `--language de` to generate German fallback HTML.
 - Safe same-origin previous-page navigation with a homepage fallback.
-- Static files only; Apache serves HTML, CSS, JavaScript, and JSON directly.
-- AI-assisted project creation. The design, wording, code, and documentation were created with AI assistance and should be reviewed before production use.
+- Three-layer pointer parallax, occasional shooting stars, a background-effects switch, and `prefers-reduced-motion` support.
+- `darkreader-lock` and `color-scheme: dark` metadata to prevent Dark Reader from applying a second dark theme.
+- Static files only. No PHP, Python server, or runtime service is needed to serve the pages.
+- Apache URL prefix is defined once and substituted at response time by `mod_substitute`.
 
-## Project layout
+## Project structure
 
 ```text
 orbit-error-pages/
 ├── apache/
 │   └── orbit-error-pages.conf
 ├── public/
-│   ├── index.html
-│   ├── errors/                    # Generated HTML pages
+│   ├── index.html                 # Generated public gallery
+│   ├── errors/                    # Generated individual error pages
 │   ├── css/
 │   │   └── error-pages.css
 │   ├── js/
@@ -39,62 +41,79 @@ orbit-error-pages/
 │       ├── gallery-en.json
 │       └── gallery-de.json
 ├── scripts/
-│   └── generate-error-pages.sh
-└── templates/
-    └── error.html
+│   ├── generate-error-pages.sh   # Thin Bash wrapper
+│   ├── generate.py               # Generator entry point
+│   └── generators/
+│       ├── __init__.py
+│       ├── common.py
+│       ├── error_pages.py
+│       └── gallery.py
+├── templates/
+│   ├── error.html
+│   └── gallery.html
+└── README.md
 ```
 
-Only `public/` should be exposed by the web server. Keep `templates/`, `scripts/`, `apache/`, and repository metadata outside the public web space.
+## Generate the pages and gallery
 
-## Localization behavior
-
-The error pages and gallery are deliberately independent:
-
-- Error pages load only `error-en.json` or `error-de.json` through `error-localization.js`.
-- The public gallery loads only `gallery-en.json` or `gallery-de.json` through `gallery-localization.js`.
-- Both modules use the same localStorage key (`orbit-space-error-pages-language`) so the visitor's language choice is shared between the gallery and error pages.
-- On initial load, the saved choice takes priority, followed by the browser language. English is the fallback.
-- Only the selected language file is requested initially. The other language is fetched only if the visitor switches language.
-- The static HTML remains fully readable in English when JavaScript or a translation file is unavailable.
-
-The gallery's total, client, and server page counts are calculated from the actual `.error-card` elements, not hard-coded in JavaScript or the translation files.
-
-## Generate or regenerate error pages
-
-Requirements: Bash and Python 3. The generator checks for `python3` and the required standard-library modules before doing any work. No `jq`, `pip`, or third-party Python packages are needed.
+Requirements: Bash and Python 3. The generator uses Python's standard library only. No `pip`, `jq`, or third-party Python packages are needed.
 
 From the repository root:
 
 ```bash
 chmod +x scripts/generate-error-pages.sh
 
-# Generate English HTML fallback pages (default)
+# Generate English static fallback pages (default)
 ./scripts/generate-error-pages.sh
 
-# Generate German HTML fallback pages
+# Generate German static fallback pages
 ./scripts/generate-error-pages.sh --language de
 ```
 
-The generator reads:
+The Bash script is intentionally only a wrapper. All generation and validation logic is kept in `.py` files. It invokes Python with bytecode writing disabled, so running the generator does not create `__pycache__` directories in the repository.
 
-- `templates/error.html` — shared HTML structure.
-- `public/translations/error-en.json` or `error-de.json` — fallback strings and the list of status codes to generate.
+Every run performs the following steps:
 
-It writes one file per key in `pages` to `public/errors/`, for example `public/errors/404.html`. Existing generated files are overwritten atomically. The script does not delete unrelated files from the output directory.
+1. Validate the English and German translation structures.
+2. Generate individual error pages from `templates/error.html` and the selected `error-<language>.json` file.
+3. Remove stale three-digit generated HTML files that no longer have a corresponding translation entry. Other files are left untouched.
+4. Scan the actual generated HTML files in `public/errors/`.
+5. Generate `public/index.html` from `templates/gallery.html`, building the client and server sections from those discovered files.
+6. Read each card's eyebrow and title directly from the selected error translation dictionary.
 
-The generator does not need to know the public URL. The template retains the `__ORBIT_ERROR_URL__` token, and Apache replaces it when serving HTML responses. Changing the public URL therefore does not require regenerating the pages.
+The gallery contains no hard-coded status-code list and no duplicated per-code translations. Its total, client, and server counts are generated from the actual output files.
 
-### Add another error page
+### Generator options
 
-1. Add a new three-digit key under `pages` in both `public/translations/error-en.json` and `public/translations/error-de.json`.
-2. Provide these fields in each language: `eyebrow`, `title`, `description`, `detail`, `footer`, `pageTitle`, and `codeLabel`.
-3. Add the card caption (`eyebrow` and `title`) to the corresponding `pages` entry in `gallery-en.json` and `gallery-de.json` if the new page should appear in the public gallery.
-4. Run `./scripts/generate-error-pages.sh`.
-5. Add an `ErrorDocument` mapping in the Apache configuration only if your Apache version accepts that status code.
+```text
+./scripts/generate-error-pages.sh [--language en|de] [--output-dir DIR]
+```
+
+`--language` selects the language used for the static HTML fallback. It defaults to `en`.
+
+`--output-dir` changes the directory receiving generated error pages. The gallery is still written to `public/index.html` and is built from the files found in that output directory. For normal use, keep the default `public/errors/` directory.
+
+## Translation files
+
+All status-specific wording is maintained only in:
+
+- `public/translations/error-en.json`
+- `public/translations/error-de.json`
+
+Each `pages` entry provides the full error-page copy and the shorter eyebrow/title used by the gallery. To add or remove a status page, update the `pages` object in both error dictionaries and run the generator.
+
+Gallery-only interface text is maintained separately in:
+
+- `public/translations/gallery-en.json`
+- `public/translations/gallery-de.json`
+
+These files contain only the `gallery` object. Do not add status-code descriptions to them; the generator and browser localization load those from the error dictionaries.
+
+The language selection is shared between the gallery and error pages using the `orbit-space-error-pages-language` localStorage key. The initial selection uses the saved choice, then the browser language, then English.
 
 ## Apache installation (Debian / Raspberry Pi OS)
 
-The intended repository location is `/var/www/orbit-error-pages`.
+The intended repository location is `/var/www/orbit-error-pages`. Only the `public/` directory is published, at `/orbit-error/` by default.
 
 Enable the modules used by the configuration:
 
@@ -114,22 +133,43 @@ sudo apachectl configtest
 sudo systemctl reload apache2
 ```
 
-The configuration publishes only `/var/www/orbit-error-pages/public/` at `/orbit-error/`. It denies access to the repository root and permits only GET and HEAD requests to public files.
+If the symlink already exists, do not create it again. The repository and Apache configuration must not be writable by the Apache worker account.
 
-The `__ORBIT_ERROR_URL__` placeholder is replaced by `mod_substitute`. The `filter-errordocs` environment flag is set for the generated error directory so the substitution filter also runs on genuine non-2xx ErrorDocument responses, not only direct HTTP 200 requests.
+### Public URL prefix
 
-If the symlink already exists, do not create it again. Update the repository with Git, regenerate the pages if needed, and run `apachectl configtest` before reloading Apache after configuration changes.
+The public URL prefix is defined once in `apache/orbit-error-pages.conf`:
 
-### Permissions
+```apache
+Define ORBIT_ERROR_URL "/orbit-error/"
+```
 
-Apache should have read-only access to `public/`. It must not be able to modify the repository or the Apache configuration. On a standard Debian/Raspberry Pi OS Apache installation, the worker account is usually `www-data`; verify this on your system before applying ownership or group permissions.
+The HTML templates retain the `__ORBIT_ERROR_URL__` token. Apache replaces it in HTML responses using `mod_substitute`, so changing the public prefix does not require editing generated HTML or running the generator again.
 
-## Apache compatibility note
+### Genuine error responses
 
-Some Apache builds do not accept every registered HTTP status code in an `ErrorDocument` directive. In the supplied configuration, status 425 is intentionally commented out because it is not recognized by some installed Apache versions. The HTML page remains available directly. Status 418 is also left unmapped by default. Provider-specific codes (509 and 520–526 / 530) are commented out and should only be enabled when the relevant proxy or hosting layer actually emits them.
+The configuration sets `filter-errordocs` for the generated error directory. This is required because Apache normally skips output filters for non-2xx error responses. Keep this setting in place so URL-token substitution also works when a real 404, 403, or other error invokes a local `ErrorDocument`.
+
+Some Apache builds do not accept every registered HTTP status code in an `ErrorDocument` directive. In the supplied configuration, status 425 is commented out because some installed Apache versions reject it. Status 418 is also left unmapped by default. Provider-specific codes (509 and 520–526 / 530) are commented out and should only be enabled when the relevant proxy or hosting layer actually emits them.
 
 Errors generated upstream by a CDN or reverse proxy may need to be customized at that upstream layer; Apache cannot replace an error page that never reaches it.
 
+## Dark Reader and color scheme
+
+Both HTML templates include:
+
+```html
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+```
+
+The shared stylesheet also declares `color-scheme: dark`. This tells supporting browsers that the design is already dark and asks the Dark Reader extension not to apply a second automatic theme.
+
+## Accessibility and motion
+
+The background-effects switch controls the CSS animations and pointer parallax. The effects are disabled when the visitor's operating system requests reduced motion (`prefers-reduced-motion: reduce`). The switch remains a native HTML checkbox, so the background animations can still be paused when JavaScript is unavailable.
+
 ## License and AI assistance
 
-Choose and add a repository license before redistributing this project. The project was created with AI assistance, including code and text generation. Review the output, check local Apache compatibility, and test it in your own environment before relying on it in production.
+No license is included. Add a repository license before redistributing this project.
+
+This project was created with AI assistance, including design exploration, code, translations, and documentation. AI-generated output can contain mistakes; review the source, verify translations, and test the Apache configuration and browser behavior in your own environment before using it in production.

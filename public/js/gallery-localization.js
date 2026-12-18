@@ -1,9 +1,10 @@
 /*
  * Orbit Space — gallery localization
  *
- * Loads exactly one gallery dictionary (gallery-en.json or gallery-de.json).
- * It is used by public/index.html only and never requests error-page dictionaries.
- * English text in index.html remains the no-JavaScript fallback.
+ * The gallery needs two dictionaries for the selected language:
+ *   - gallery-<language>.json for gallery-specific interface copy
+ *   - error-<language>.json for the shared header, controls and HTTP status text
+ * No dictionary for the other language is fetched until the visitor switches.
  */
 (() => {
   'use strict';
@@ -15,7 +16,7 @@
   let currentLanguage = 'en';
   let selectionSequence = 0;
 
-  // Resolve translations relative to this script, independent of the page URL.
+  // Resolve paths from this script URL, never from the browser's current URL.
   const scriptElement = document.currentScript
     || Array.from(document.scripts).find((script) => /gallery-localization\.js(?:[?#].*)?$/.test(script.src));
   const scriptUrl = scriptElement?.src
@@ -43,35 +44,45 @@
     return 'en';
   }
 
-  function loadDictionary(language) {
+  function fetchDictionary(fileName) {
+    const fileUrl = new URL(fileName, translationsUrl);
+    return fetch(fileUrl, {
+      headers: { Accept: 'application/json' },
+      credentials: 'same-origin',
+      cache: 'default'
+    }).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${fileName} (${response.status})`);
+      return response.json();
+    }).then((dictionary) => {
+      if (!dictionary || typeof dictionary !== 'object' || Array.isArray(dictionary)) {
+        throw new Error(`Invalid translation dictionary: ${fileName}`);
+      }
+      return dictionary;
+    });
+  }
+
+  function loadLanguage(language) {
     if (!SUPPORTED_LANGUAGES.includes(language)) {
       return Promise.reject(new Error(`Unsupported language: ${language}`));
     }
     if (dictionaries.has(language)) return Promise.resolve(dictionaries.get(language));
     if (requests.has(language)) return requests.get(language);
 
-    const fileName = `gallery-${language}.json`;
-    const fileUrl = new URL(fileName, translationsUrl);
-    const request = fetch(fileUrl, {
-      headers: { Accept: 'application/json' },
-      credentials: 'same-origin',
-      cache: 'default'
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Could not load ${fileName} (${response.status})`);
-        return response.json();
-      })
-      .then((dictionary) => {
-        if (!dictionary || typeof dictionary !== 'object' || Array.isArray(dictionary)) {
-          throw new Error(`Invalid translation dictionary: ${fileName}`);
-        }
-        dictionaries.set(language, dictionary);
-        return dictionary;
-      })
-      .catch((error) => {
-        requests.delete(language);
-        throw error;
-      });
+    // Both files belong to the current language; the other language is not loaded.
+    const request = Promise.all([
+      fetchDictionary(`error-${language}.json`),
+      fetchDictionary(`gallery-${language}.json`)
+    ]).then(([error, gallery]) => {
+      if (!error.pages || !gallery.gallery) {
+        throw new Error(`Incomplete ${language} translation dictionaries`);
+      }
+      const combined = { error, gallery };
+      dictionaries.set(language, combined);
+      return combined;
+    }).catch((error) => {
+      requests.delete(language);
+      throw error;
+    });
 
     requests.set(language, request);
     return request;
@@ -86,14 +97,19 @@
   }
 
   function translate(dottedKey) {
-    const value = getValue(dictionaries.get(currentLanguage), dottedKey);
+    const bundle = dictionaries.get(currentLanguage);
+    if (!bundle) return null;
+
+    const dictionary = dottedKey.startsWith('gallery.')
+      ? bundle.gallery
+      : bundle.error;
+    const value = getValue(dictionary, dottedKey);
     return typeof value === 'string' ? value : null;
   }
 
   function updateGalleryCounts() {
-    const cards = document.querySelectorAll('.error-card');
     const total = document.querySelector('[data-gallery-total-count]');
-    if (total) total.textContent = String(cards.length);
+    if (total) total.textContent = String(document.querySelectorAll('.error-card').length);
 
     const client = document.querySelector('[data-section-count="client"]');
     if (client) {
@@ -107,8 +123,8 @@
   }
 
   function applyTranslations() {
-    const dictionary = dictionaries.get(currentLanguage);
-    if (!dictionary) return;
+    const bundle = dictionaries.get(currentLanguage);
+    if (!bundle) return;
 
     document.documentElement.lang = currentLanguage;
 
@@ -120,6 +136,11 @@
     document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
       const value = translate(element.dataset.i18nAriaLabel);
       if (value !== null) element.setAttribute('aria-label', value);
+    });
+
+    document.querySelectorAll('[data-i18n-content]').forEach((element) => {
+      const value = translate(element.dataset.i18nContent);
+      if (value !== null) element.setAttribute('content', value);
     });
 
     updateGalleryCounts();
@@ -141,7 +162,7 @@
     const sequence = ++selectionSequence;
 
     try {
-      await loadDictionary(language);
+      await loadLanguage(language);
     } catch (error) {
       console.warn(`[Orbit Space] ${error.message}`);
       return false;
@@ -174,7 +195,7 @@
     });
   });
 
-  // Keep the count accurate even when translation loading fails.
+  // Counts are generated into index.html, then verified against the actual cards.
   updateGalleryCounts();
 
   async function initialize() {

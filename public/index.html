@@ -4,266 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b18">
-  <meta name="description" content="Preview the Orbit Space HTTP error page collection.">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="Explore the Orbit Space collection. Select a status code to preview its matching standalone error page." data-i18n-content="gallery.intro">
   <title data-i18n="gallery.title">HTTP error page gallery</title>
-  <link rel="stylesheet" href="css/error-pages.css">
-  <style>
-    /* Gallery-only presentation. The shared space scene and controls live in error-pages.css. */
-    .gallery-shell {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      width: min(1220px, calc(100% - 44px));
-      min-height: 100vh;
-      min-height: 100svh;
-      margin-inline: auto;
-      padding: 30px 0 28px;
-    }
-
-    .gallery-main {
-      display: block;
-      flex: 1;
-      width: 100%;
-      max-width: none;
-      padding: 0;
-    }
-
-    .gallery-hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 30px;
-      margin: clamp(42px, 7vw, 76px) 0 52px;
-      padding: clamp(26px, 4vw, 46px);
-      overflow: hidden;
-      border: 1px solid rgb(158 201 255 / 20%);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 86% 16%, rgb(101 117 225 / 18%), transparent 25rem),
-        linear-gradient(125deg, rgb(15 28 57 / 94%), rgb(8 15 34 / 86%));
-      box-shadow: 0 24px 80px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 4%);
-    }
-
-    .gallery-hero::after {
-      position: absolute;
-      right: -78px;
-      bottom: -180px;
-      width: 360px;
-      height: 360px;
-      border: 1px solid rgb(140 232 255 / 13%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 28px rgb(140 232 255 / 2%), 0 0 0 58px rgb(140 232 255 / 2%);
-      content: "";
-      pointer-events: none;
-    }
-
-    .gallery-hero-copy,
-    .gallery-stats { position: relative; z-index: 1; }
-
-    .gallery-eyebrow,
-    .section-kicker {
-      margin: 0;
-      color: var(--color-cyan);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .gallery-hero h1 {
-      max-width: 760px;
-      margin: 12px 0 14px;
-      color: var(--color-text);
-      font-size: clamp(2.35rem, 5.3vw, 4.4rem);
-      font-weight: 760;
-      letter-spacing: -.055em;
-      line-height: .98;
-    }
-
-    .gallery-intro {
-      max-width: 690px;
-      margin: 0;
-      color: var(--color-muted);
-      font-size: clamp(.95rem, 1.5vw, 1.05rem);
-      line-height: 1.75;
-    }
-
-    .gallery-stats {
-      display: grid;
-      grid-template-columns: minmax(145px, 1fr);
-      gap: 10px;
-      min-width: 155px;
-    }
-
-    .gallery-stat {
-      display: grid;
-      gap: 5px;
-      padding: 16px 17px;
-      border: 1px solid rgb(170 200 255 / 16%);
-      border-radius: 14px;
-      background: rgb(5 12 28 / 46%);
-    }
-
-    .gallery-stat strong {
-      color: #f3f7ff;
-      font-size: 2rem;
-      font-weight: 760;
-      letter-spacing: -.06em;
-      line-height: 1;
-    }
-
-    .gallery-stat span {
-      color: #93a4c4;
-      font-size: 9px;
-      font-weight: 750;
-      letter-spacing: .12em;
-      line-height: 1.45;
-      text-transform: uppercase;
-    }
-
-    .error-section { margin: 0 0 54px; scroll-margin-top: 24px; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      margin: 6px 0 7px;
-      color: var(--color-text);
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      font-weight: 720;
-      letter-spacing: -.045em;
-    }
-
-    .section-description {
-      max-width: 730px;
-      margin: 0;
-      color: var(--color-muted);
-      font-size: .9rem;
-      line-height: 1.65;
-    }
-
-    .section-count {
-      flex: 0 0 auto;
-      padding: 8px 11px;
-      border: 1px solid var(--color-border);
-      border-radius: 999px;
-      color: #b6c7e4;
-      background: rgb(11 19 41 / 65%);
-      font-size: 9px;
-      font-weight: 750;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .error-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-      gap: 13px;
-    }
-
-    .error-card {
-      position: relative;
-      display: flex;
-      min-height: 154px;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 17px 18px 18px;
-      overflow: hidden;
-      border: 1px solid rgb(164 191 235 / 17%);
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgb(14 25 51 / 92%), rgb(8 15 33 / 90%));
-      color: inherit;
-      text-decoration: none;
-      box-shadow: 0 8px 28px rgb(0 0 0 / 10%);
-      transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
-    }
-
-    .error-card::before {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 2px;
-      background: linear-gradient(180deg, rgb(140 232 255 / 72%), rgb(156 155 255 / 18%));
-      content: "";
-      opacity: .7;
-    }
-
-    .error-card-top { display: flex; align-items: baseline; gap: 7px; width: 100%; }
-    .error-card-protocol { color: #7788a8; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
-    .error-card-code { color: var(--color-cyan); font-size: 1.72rem; font-weight: 820; letter-spacing: -.06em; line-height: 1; }
-    .error-card-arrow { margin-left: auto; color: #7084a8; font-size: 17px; transition: transform .18s ease, color .18s ease; }
-    .error-card-eyebrow { color: #94a5c5; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1.45; text-transform: uppercase; }
-    .error-card-title { max-width: 34ch; color: #e7edf9; font-size: .93rem; font-weight: 620; line-height: 1.5; }
-
-    .error-card:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
-
-    .gallery-note {
-      margin: 3px 0 34px;
-      padding: 15px 17px;
-      border: 1px solid rgb(161 187 228 / 13%);
-      border-radius: 12px;
-      color: #91a0bd;
-      background: rgb(9 17 37 / 62%);
-      font-size: .8rem;
-      line-height: 1.65;
-    }
-
-    .gallery-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 17px;
-      border-top: 1px solid rgb(183 205 255 / 10%);
-      color: #8290ad;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .error-card:hover {
-        transform: translateY(-3px);
-        border-color: rgb(140 232 255 / 46%);
-        background: linear-gradient(145deg, rgb(17 33 65 / 96%), rgb(10 20 43 / 94%));
-        box-shadow: 0 14px 36px rgb(0 0 0 / 22%);
-      }
-      .error-card:hover .error-card-arrow { color: var(--color-cyan); transform: translate(2px, -2px); }
-    }
-
-    @media (max-width: 760px) {
-      .gallery-shell { width: min(100% - 32px, 620px); padding-top: 22px; }
-      .gallery-hero { grid-template-columns: 1fr; gap: 23px; margin-top: 38px; margin-bottom: 42px; }
-      .gallery-stats { max-width: 340px; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-      .error-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-    }
-
-    @media (max-width: 520px) {
-      .gallery-shell { width: calc(100% - 28px); }
-      .topbar { align-items: flex-start; flex-direction: column; gap: 14px; }
-      .header-controls { width: 100%; justify-content: space-between; }
-      .gallery-hero { padding: 24px 20px; border-radius: 18px; }
-      .gallery-stats { min-width: 0; }
-      .gallery-stat { padding: 13px; }
-      .error-grid { grid-template-columns: 1fr; }
-      .gallery-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .error-card, .error-card-arrow { transition: none; }
-      .error-card:hover { transform: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="__ORBIT_ERROR_URL__css/error-pages.css">
+  <script src="__ORBIT_ERROR_URL__js/gallery-localization.js" defer></script>
+  <script src="__ORBIT_ERROR_URL__js/space-effects.js" defer></script>
 </head>
 <body>
   <input
@@ -334,267 +81,267 @@
           <span class="section-count"><strong data-section-count="client">29</strong> <span data-i18n="gallery.statusPages">status pages</span></span>
         </div>
         <div class="error-grid">
-        <a class="error-card" href="errors/400.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">400</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.400.eyebrow">REQUEST MALFORMED</span>
-          <span class="error-card-title" data-i18n="pages.400.title">The request went off course.</span>
-        </a>
-        <a class="error-card" href="errors/401.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">401</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.401.eyebrow">IDENTITY NOT VERIFIED</span>
-          <span class="error-card-title" data-i18n="pages.401.title">Authentication is required for this sector.</span>
-        </a>
-        <a class="error-card" href="errors/402.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">402</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.402.eyebrow">PAYMENT REQUIRED</span>
-          <span class="error-card-title" data-i18n="pages.402.title">This destination requires payment.</span>
-        </a>
-        <a class="error-card" href="errors/403.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">403</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.403.eyebrow">ACCESS RESTRICTED</span>
-          <span class="error-card-title" data-i18n="pages.403.title">This area is off limits.</span>
-        </a>
-        <a class="error-card" href="errors/404.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">404</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.404.eyebrow">SIGNAL LOST</span>
-          <span class="error-card-title" data-i18n="pages.404.title">This page is lost in space.</span>
-        </a>
-        <a class="error-card" href="errors/405.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">405</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.405.eyebrow">METHOD NOT SUPPORTED</span>
-          <span class="error-card-title" data-i18n="pages.405.title">This route does not accept that manoeuvre.</span>
-        </a>
-        <a class="error-card" href="errors/406.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">406</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.406.eyebrow">NO ACCEPTABLE FORMAT</span>
-          <span class="error-card-title" data-i18n="pages.406.title">We cannot find a compatible transmission format.</span>
-        </a>
-        <a class="error-card" href="errors/407.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">407</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.407.eyebrow">PROXY AUTHENTICATION</span>
-          <span class="error-card-title" data-i18n="pages.407.title">The relay station needs your credentials.</span>
-        </a>
-        <a class="error-card" href="errors/408.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">408</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.408.eyebrow">REQUEST TIMED OUT</span>
-          <span class="error-card-title" data-i18n="pages.408.title">The signal took too long to arrive.</span>
-        </a>
-        <a class="error-card" href="errors/409.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">409</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.409.eyebrow">STATE CONFLICT</span>
-          <span class="error-card-title" data-i18n="pages.409.title">Two transmissions are crossing paths.</span>
-        </a>
-        <a class="error-card" href="errors/410.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">410</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.410.eyebrow">DESTINATION REMOVED</span>
-          <span class="error-card-title" data-i18n="pages.410.title">This destination has left the map.</span>
-        </a>
-        <a class="error-card" href="errors/411.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">411</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.411.eyebrow">LENGTH REQUIRED</span>
-          <span class="error-card-title" data-i18n="pages.411.title">The transmission is missing its measurements.</span>
-        </a>
-        <a class="error-card" href="errors/412.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">412</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.412.eyebrow">PRECONDITION FAILED</span>
-          <span class="error-card-title" data-i18n="pages.412.title">A mission condition was not met.</span>
-        </a>
-        <a class="error-card" href="errors/413.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">413</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.413.eyebrow">PAYLOAD TOO LARGE</span>
-          <span class="error-card-title" data-i18n="pages.413.title">The cargo exceeds the ship limit.</span>
-        </a>
-        <a class="error-card" href="errors/414.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">414</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.414.eyebrow">ADDRESS TOO LONG</span>
-          <span class="error-card-title" data-i18n="pages.414.title">The coordinates exceed the navigation limit.</span>
-        </a>
-        <a class="error-card" href="errors/415.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">415</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.415.eyebrow">UNSUPPORTED MEDIA</span>
-          <span class="error-card-title" data-i18n="pages.415.title">This cargo format cannot be processed.</span>
-        </a>
-        <a class="error-card" href="errors/416.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">416</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.416.eyebrow">RANGE NOT AVAILABLE</span>
-          <span class="error-card-title" data-i18n="pages.416.title">The requested sector is outside the mapped range.</span>
-        </a>
-        <a class="error-card" href="errors/417.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">417</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.417.eyebrow">EXPECTATION FAILED</span>
-          <span class="error-card-title" data-i18n="pages.417.title">The expected response never arrived.</span>
-        </a>
-        <a class="error-card" href="errors/418.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">418</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.418.eyebrow">BREWING PROTOCOL</span>
-          <span class="error-card-title" data-i18n="pages.418.title">This vessel is a teapot, not a spacecraft.</span>
-        </a>
-        <a class="error-card" href="errors/421.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">421</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.421.eyebrow">MISDIRECTED REQUEST</span>
-          <span class="error-card-title" data-i18n="pages.421.title">This signal reached the wrong station.</span>
-        </a>
-        <a class="error-card" href="errors/422.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">422</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.422.eyebrow">CONTENT NOT PROCESSABLE</span>
-          <span class="error-card-title" data-i18n="pages.422.title">The message arrived, but its meaning is unclear.</span>
-        </a>
-        <a class="error-card" href="errors/423.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">423</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.423.eyebrow">RESOURCE LOCKED</span>
-          <span class="error-card-title" data-i18n="pages.423.title">This sector is currently locked.</span>
-        </a>
-        <a class="error-card" href="errors/424.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">424</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.424.eyebrow">DEPENDENCY FAILED</span>
-          <span class="error-card-title" data-i18n="pages.424.title">A linked mission could not be completed.</span>
-        </a>
-        <a class="error-card" href="errors/425.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">425</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.425.eyebrow">REQUEST TOO EARLY</span>
-          <span class="error-card-title" data-i18n="pages.425.title">The signal arrived before the station was ready.</span>
-        </a>
-        <a class="error-card" href="errors/426.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">426</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.426.eyebrow">UPGRADE REQUIRED</span>
-          <span class="error-card-title" data-i18n="pages.426.title">This connection needs a new protocol.</span>
-        </a>
-        <a class="error-card" href="errors/428.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">428</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.428.eyebrow">PRECONDITION REQUIRED</span>
-          <span class="error-card-title" data-i18n="pages.428.title">A confirmation signal is missing.</span>
-        </a>
-        <a class="error-card" href="errors/429.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">429</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.429.eyebrow">RATE LIMIT REACHED</span>
-          <span class="error-card-title" data-i18n="pages.429.title">The communication channel is overloaded.</span>
-        </a>
-        <a class="error-card" href="errors/431.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">431</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.431.eyebrow">HEADERS TOO LARGE</span>
-          <span class="error-card-title" data-i18n="pages.431.title">The transmission header exceeds the limit.</span>
-        </a>
-        <a class="error-card" href="errors/451.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">451</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.451.eyebrow">ACCESS RESTRICTED BY LAW</span>
-          <span class="error-card-title" data-i18n="pages.451.title">This destination is unavailable in this region.</span>
-        </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/400.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">400</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.400.eyebrow">REQUEST MALFORMED</span>
+            <span class="error-card-title" data-i18n="pages.400.title">The request went off course.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/401.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">401</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.401.eyebrow">IDENTITY NOT VERIFIED</span>
+            <span class="error-card-title" data-i18n="pages.401.title">Authentication is required for this sector.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/402.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">402</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.402.eyebrow">PAYMENT REQUIRED</span>
+            <span class="error-card-title" data-i18n="pages.402.title">This destination requires payment.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/403.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">403</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.403.eyebrow">ACCESS RESTRICTED</span>
+            <span class="error-card-title" data-i18n="pages.403.title">This area is off limits.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/404.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">404</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.404.eyebrow">SIGNAL LOST</span>
+            <span class="error-card-title" data-i18n="pages.404.title">This page is lost in space.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/405.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">405</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.405.eyebrow">METHOD NOT SUPPORTED</span>
+            <span class="error-card-title" data-i18n="pages.405.title">This route does not accept that manoeuvre.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/406.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">406</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.406.eyebrow">NO ACCEPTABLE FORMAT</span>
+            <span class="error-card-title" data-i18n="pages.406.title">We cannot find a compatible transmission format.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/407.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">407</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.407.eyebrow">PROXY AUTHENTICATION</span>
+            <span class="error-card-title" data-i18n="pages.407.title">The relay station needs your credentials.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/408.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">408</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.408.eyebrow">REQUEST TIMED OUT</span>
+            <span class="error-card-title" data-i18n="pages.408.title">The signal took too long to arrive.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/409.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">409</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.409.eyebrow">STATE CONFLICT</span>
+            <span class="error-card-title" data-i18n="pages.409.title">Two transmissions are crossing paths.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/410.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">410</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.410.eyebrow">DESTINATION REMOVED</span>
+            <span class="error-card-title" data-i18n="pages.410.title">This destination has left the map.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/411.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">411</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.411.eyebrow">LENGTH REQUIRED</span>
+            <span class="error-card-title" data-i18n="pages.411.title">The transmission is missing its measurements.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/412.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">412</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.412.eyebrow">PRECONDITION FAILED</span>
+            <span class="error-card-title" data-i18n="pages.412.title">A mission condition was not met.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/413.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">413</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.413.eyebrow">PAYLOAD TOO LARGE</span>
+            <span class="error-card-title" data-i18n="pages.413.title">The cargo exceeds the ship limit.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/414.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">414</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.414.eyebrow">ADDRESS TOO LONG</span>
+            <span class="error-card-title" data-i18n="pages.414.title">The coordinates exceed the navigation limit.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/415.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">415</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.415.eyebrow">UNSUPPORTED MEDIA</span>
+            <span class="error-card-title" data-i18n="pages.415.title">This cargo format cannot be processed.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/416.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">416</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.416.eyebrow">RANGE NOT AVAILABLE</span>
+            <span class="error-card-title" data-i18n="pages.416.title">The requested sector is outside the mapped range.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/417.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">417</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.417.eyebrow">EXPECTATION FAILED</span>
+            <span class="error-card-title" data-i18n="pages.417.title">The expected response never arrived.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/418.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">418</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.418.eyebrow">BREWING PROTOCOL</span>
+            <span class="error-card-title" data-i18n="pages.418.title">This vessel is a teapot, not a spacecraft.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/421.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">421</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.421.eyebrow">MISDIRECTED REQUEST</span>
+            <span class="error-card-title" data-i18n="pages.421.title">This signal reached the wrong station.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/422.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">422</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.422.eyebrow">CONTENT NOT PROCESSABLE</span>
+            <span class="error-card-title" data-i18n="pages.422.title">The message arrived, but its meaning is unclear.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/423.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">423</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.423.eyebrow">RESOURCE LOCKED</span>
+            <span class="error-card-title" data-i18n="pages.423.title">This sector is currently locked.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/424.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">424</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.424.eyebrow">DEPENDENCY FAILED</span>
+            <span class="error-card-title" data-i18n="pages.424.title">A linked mission could not be completed.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/425.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">425</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.425.eyebrow">REQUEST TOO EARLY</span>
+            <span class="error-card-title" data-i18n="pages.425.title">The signal arrived before the station was ready.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/426.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">426</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.426.eyebrow">UPGRADE REQUIRED</span>
+            <span class="error-card-title" data-i18n="pages.426.title">This connection needs a new protocol.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/428.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">428</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.428.eyebrow">PRECONDITION REQUIRED</span>
+            <span class="error-card-title" data-i18n="pages.428.title">A confirmation signal is missing.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/429.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">429</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.429.eyebrow">RATE LIMIT REACHED</span>
+            <span class="error-card-title" data-i18n="pages.429.title">The communication channel is overloaded.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/431.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">431</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.431.eyebrow">HEADERS TOO LARGE</span>
+            <span class="error-card-title" data-i18n="pages.431.title">The transmission header exceeds the limit.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/451.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">451</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.451.eyebrow">ACCESS RESTRICTED BY LAW</span>
+            <span class="error-card-title" data-i18n="pages.451.title">This destination is unavailable in this region.</span>
+          </a>
         </div>
       </section>
 
@@ -608,186 +355,186 @@
           <span class="section-count"><strong data-section-count="server">20</strong> <span data-i18n="gallery.statusPages">status pages</span></span>
         </div>
         <div class="error-grid">
-        <a class="error-card" href="errors/500.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">500</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.500.eyebrow">INTERNAL SYSTEM FAILURE</span>
-          <span class="error-card-title" data-i18n="pages.500.title">Something went wrong on board.</span>
-        </a>
-        <a class="error-card" href="errors/501.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">501</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.501.eyebrow">CAPABILITY NOT IMPLEMENTED</span>
-          <span class="error-card-title" data-i18n="pages.501.title">This station does not support that manoeuvre.</span>
-        </a>
-        <a class="error-card" href="errors/502.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">502</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.502.eyebrow">UPSTREAM SIGNAL INVALID</span>
-          <span class="error-card-title" data-i18n="pages.502.title">The relay station returned an invalid signal.</span>
-        </a>
-        <a class="error-card" href="errors/503.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">503</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.503.eyebrow">SYSTEM TEMPORARILY OFFLINE</span>
-          <span class="error-card-title" data-i18n="pages.503.title">This station is temporarily out of service.</span>
-        </a>
-        <a class="error-card" href="errors/504.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">504</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.504.eyebrow">GATEWAY TIMEOUT</span>
-          <span class="error-card-title" data-i18n="pages.504.title">The reply did not reach orbit in time.</span>
-        </a>
-        <a class="error-card" href="errors/505.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">505</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.505.eyebrow">HTTP VERSION NOT SUPPORTED</span>
-          <span class="error-card-title" data-i18n="pages.505.title">This station does not speak that protocol version.</span>
-        </a>
-        <a class="error-card" href="errors/506.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">506</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.506.eyebrow">VARIANT NEGOTIATION ERROR</span>
-          <span class="error-card-title" data-i18n="pages.506.title">The response routes are in a loop.</span>
-        </a>
-        <a class="error-card" href="errors/507.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">507</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.507.eyebrow">STORAGE CAPACITY REACHED</span>
-          <span class="error-card-title" data-i18n="pages.507.title">There is not enough room in the cargo bay.</span>
-        </a>
-        <a class="error-card" href="errors/508.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">508</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.508.eyebrow">LOOP DETECTED</span>
-          <span class="error-card-title" data-i18n="pages.508.title">The route keeps returning to itself.</span>
-        </a>
-        <a class="error-card" href="errors/509.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">509</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.509.eyebrow">BANDWIDTH LIMIT REACHED</span>
-          <span class="error-card-title" data-i18n="pages.509.title">The transmission capacity is exhausted.</span>
-        </a>
-        <a class="error-card" href="errors/510.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">510</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.510.eyebrow">EXTENSION REQUIRED</span>
-          <span class="error-card-title" data-i18n="pages.510.title">The request needs an extension this station does not provide.</span>
-        </a>
-        <a class="error-card" href="errors/511.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">511</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.511.eyebrow">NETWORK AUTHENTICATION</span>
-          <span class="error-card-title" data-i18n="pages.511.title">The network requires another checkpoint.</span>
-        </a>
-        <a class="error-card" href="errors/520.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">520</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.520.eyebrow">UNKNOWN ORIGIN ERROR</span>
-          <span class="error-card-title" data-i18n="pages.520.title">The origin station sent an unknown signal.</span>
-        </a>
-        <a class="error-card" href="errors/521.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">521</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.521.eyebrow">ORIGIN SERVER OFFLINE</span>
-          <span class="error-card-title" data-i18n="pages.521.title">The origin station is not responding.</span>
-        </a>
-        <a class="error-card" href="errors/522.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">522</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.522.eyebrow">ORIGIN CONNECTION TIMEOUT</span>
-          <span class="error-card-title" data-i18n="pages.522.title">The origin station did not answer in time.</span>
-        </a>
-        <a class="error-card" href="errors/523.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">523</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.523.eyebrow">ORIGIN UNREACHABLE</span>
-          <span class="error-card-title" data-i18n="pages.523.title">The origin station is beyond reach.</span>
-        </a>
-        <a class="error-card" href="errors/524.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">524</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.524.eyebrow">ORIGIN RESPONSE TIMEOUT</span>
-          <span class="error-card-title" data-i18n="pages.524.title">The origin station took too long to respond.</span>
-        </a>
-        <a class="error-card" href="errors/525.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">525</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.525.eyebrow">TLS HANDSHAKE FAILED</span>
-          <span class="error-card-title" data-i18n="pages.525.title">The secure connection could not be established.</span>
-        </a>
-        <a class="error-card" href="errors/526.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">526</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.526.eyebrow">INVALID ORIGIN CERTIFICATE</span>
-          <span class="error-card-title" data-i18n="pages.526.title">The origin certificate could not be trusted.</span>
-        </a>
-        <a class="error-card" href="errors/530.html">
-          <span class="error-card-top">
-            <span class="error-card-protocol">HTTP</span>
-            <span class="error-card-code">530</span>
-            <span class="error-card-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="error-card-eyebrow" data-i18n="pages.530.eyebrow">ORIGIN DNS ERROR</span>
-          <span class="error-card-title" data-i18n="pages.530.title">The origin coordinates could not be resolved.</span>
-        </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/500.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">500</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.500.eyebrow">INTERNAL SYSTEM FAILURE</span>
+            <span class="error-card-title" data-i18n="pages.500.title">Something went wrong on board.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/501.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">501</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.501.eyebrow">CAPABILITY NOT IMPLEMENTED</span>
+            <span class="error-card-title" data-i18n="pages.501.title">This station does not support that manoeuvre.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/502.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">502</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.502.eyebrow">UPSTREAM SIGNAL INVALID</span>
+            <span class="error-card-title" data-i18n="pages.502.title">The relay station returned an invalid signal.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/503.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">503</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.503.eyebrow">SYSTEM TEMPORARILY OFFLINE</span>
+            <span class="error-card-title" data-i18n="pages.503.title">This station is temporarily out of service.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/504.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">504</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.504.eyebrow">GATEWAY TIMEOUT</span>
+            <span class="error-card-title" data-i18n="pages.504.title">The reply did not reach orbit in time.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/505.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">505</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.505.eyebrow">HTTP VERSION NOT SUPPORTED</span>
+            <span class="error-card-title" data-i18n="pages.505.title">This station does not speak that protocol version.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/506.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">506</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.506.eyebrow">VARIANT NEGOTIATION ERROR</span>
+            <span class="error-card-title" data-i18n="pages.506.title">The response routes are in a loop.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/507.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">507</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.507.eyebrow">STORAGE CAPACITY REACHED</span>
+            <span class="error-card-title" data-i18n="pages.507.title">There is not enough room in the cargo bay.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/508.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">508</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.508.eyebrow">LOOP DETECTED</span>
+            <span class="error-card-title" data-i18n="pages.508.title">The route keeps returning to itself.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/509.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">509</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.509.eyebrow">BANDWIDTH LIMIT REACHED</span>
+            <span class="error-card-title" data-i18n="pages.509.title">The transmission capacity is exhausted.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/510.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">510</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.510.eyebrow">EXTENSION REQUIRED</span>
+            <span class="error-card-title" data-i18n="pages.510.title">The request needs an extension this station does not provide.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/511.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">511</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.511.eyebrow">NETWORK AUTHENTICATION</span>
+            <span class="error-card-title" data-i18n="pages.511.title">The network requires another checkpoint.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/520.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">520</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.520.eyebrow">UNKNOWN ORIGIN ERROR</span>
+            <span class="error-card-title" data-i18n="pages.520.title">The origin station sent an unknown signal.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/521.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">521</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.521.eyebrow">ORIGIN SERVER OFFLINE</span>
+            <span class="error-card-title" data-i18n="pages.521.title">The origin station is not responding.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/522.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">522</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.522.eyebrow">ORIGIN CONNECTION TIMEOUT</span>
+            <span class="error-card-title" data-i18n="pages.522.title">The origin station did not answer in time.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/523.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">523</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.523.eyebrow">ORIGIN UNREACHABLE</span>
+            <span class="error-card-title" data-i18n="pages.523.title">The origin station is beyond reach.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/524.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">524</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.524.eyebrow">ORIGIN RESPONSE TIMEOUT</span>
+            <span class="error-card-title" data-i18n="pages.524.title">The origin station took too long to respond.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/525.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">525</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.525.eyebrow">TLS HANDSHAKE FAILED</span>
+            <span class="error-card-title" data-i18n="pages.525.title">The secure connection could not be established.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/526.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">526</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.526.eyebrow">INVALID ORIGIN CERTIFICATE</span>
+            <span class="error-card-title" data-i18n="pages.526.title">The origin certificate could not be trusted.</span>
+          </a>
+          <a class="error-card" href="__ORBIT_ERROR_URL__errors/530.html">
+            <span class="error-card-top">
+              <span class="error-card-protocol">HTTP</span>
+              <span class="error-card-code">530</span>
+              <span class="error-card-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="error-card-eyebrow" data-i18n="pages.530.eyebrow">ORIGIN DNS ERROR</span>
+            <span class="error-card-title" data-i18n="pages.530.title">The origin coordinates could not be resolved.</span>
+          </a>
         </div>
       </section>
 
@@ -796,11 +543,8 @@
 
     <footer class="gallery-footer">
       <span data-i18n="site.footer">ORBITAL RESPONSE SYSTEM</span>
-      <span data-i18n="gallery.footerMeta">49 HTTP STATUS PAGES · ORBIT SPACE</span>
+      <span data-i18n="gallery.footerMeta">HTTP STATUS PAGE COLLECTION · ORBIT SPACE</span>
     </footer>
   </div>
-
-  <script src="js/gallery-localization.js" defer></script>
-  <script src="js/space-effects.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="{{LANGUAGE}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <meta name="description" content="{{GALLERY_DESCRIPTION}}" data-i18n-content="gallery.intro">
+  <title data-i18n="gallery.title">{{GALLERY_TITLE}}</title>
+  <link rel="stylesheet" href="__ORBIT_ERROR_URL__css/error-pages.css">
+  <script src="__ORBIT_ERROR_URL__js/gallery-localization.js" defer></script>
+  <script src="__ORBIT_ERROR_URL__js/space-effects.js" defer></script>
+</head>
+<body>
+  <input
+    class="motion-toggle-input"
+    id="motion-toggle"
+    type="checkbox"
+    role="switch"
+    aria-label="{{MOTION_ARIA}}"
+    data-i18n-aria-label="controls.motionAria"
+    checked
+  >
+
+  <div class="sky" aria-hidden="true">
+    <div class="star-layer star-layer--far" data-parallax-depth="1"></div>
+    <div class="star-layer star-layer--middle" data-parallax-depth="2"></div>
+    <div class="star-layer star-layer--near" data-parallax-depth="3"></div>
+    <div class="nebula"></div>
+    <div class="planet-wrap"><div class="orbit"></div><div class="planet"></div></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star shooting-star--second"></div>
+  </div>
+
+  <div class="gallery-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.3" />
+            <ellipse cx="12" cy="12" rx="11" ry="4.2" stroke="currentColor" stroke-width="1.1" transform="rotate(-28 12 12)" />
+            <circle cx="17.4" cy="7.8" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span data-i18n="site.header">{{SITE_HEADER}}</span>
+      </div>
+
+      <div class="header-controls">
+        <label class="motion-control" for="motion-toggle">
+          <span class="motion-label" data-i18n="controls.motionLabel">{{MOTION_LABEL}}</span>
+          <span class="motion-switch" aria-hidden="true"></span>
+        </label>
+        <nav class="language-switch" aria-label="{{LANGUAGE_NAV}}" data-i18n-aria-label="controls.languageNav" hidden>
+          <button type="button" data-language="de" aria-label="{{LANGUAGE_DE}}" data-i18n-aria-label="controls.languageDE">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="en" aria-label="{{LANGUAGE_EN}}" data-i18n-aria-label="controls.languageEN">EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="gallery-main">
+      <section class="gallery-hero" aria-labelledby="gallery-title">
+        <div class="gallery-hero-copy">
+          <p class="gallery-eyebrow" data-i18n="gallery.eyebrow">{{GALLERY_EYEBROW}}</p>
+          <h1 id="gallery-title" data-i18n="gallery.title">{{GALLERY_TITLE}}</h1>
+          <p class="gallery-intro" data-i18n="gallery.intro">{{GALLERY_INTRO}}</p>
+        </div>
+        <div class="gallery-stats" aria-label="{{GALLERY_OVERVIEW}}" data-i18n-aria-label="gallery.overview">
+          <div class="gallery-stat"><strong data-gallery-total-count>{{TOTAL_COUNT}}</strong><span data-i18n="gallery.totalPages">{{TOTAL_PAGES_LABEL}}</span></div>
+        </div>
+      </section>
+
+      <section class="error-section" id="client-errors" aria-labelledby="client-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="gallery.clientKicker">{{CLIENT_KICKER}}</p>
+            <h2 id="client-title" data-i18n="gallery.clientTitle">{{CLIENT_TITLE}}</h2>
+            <p class="section-description" data-i18n="gallery.clientDescription">{{CLIENT_DESCRIPTION}}</p>
+          </div>
+          <span class="section-count"><strong data-section-count="client">{{CLIENT_COUNT}}</strong> <span data-i18n="gallery.statusPages">{{STATUS_PAGES_LABEL}}</span></span>
+        </div>
+        <div class="error-grid">
+{{CLIENT_CARDS}}
+        </div>
+      </section>
+
+      <section class="error-section" id="server-errors" aria-labelledby="server-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="gallery.serverKicker">{{SERVER_KICKER}}</p>
+            <h2 id="server-title" data-i18n="gallery.serverTitle">{{SERVER_TITLE}}</h2>
+            <p class="section-description" data-i18n="gallery.serverDescription">{{SERVER_DESCRIPTION}}</p>
+          </div>
+          <span class="section-count"><strong data-section-count="server">{{SERVER_COUNT}}</strong> <span data-i18n="gallery.statusPages">{{STATUS_PAGES_LABEL}}</span></span>
+        </div>
+        <div class="error-grid">
+{{SERVER_CARDS}}
+        </div>
+      </section>
+
+      <p class="gallery-note" data-i18n="gallery.note">{{GALLERY_NOTE}}</p>
+    </main>
+
+    <footer class="gallery-footer">
+      <span data-i18n="site.footer">{{SITE_FOOTER}}</span>
+      <span data-i18n="gallery.footerMeta">{{GALLERY_FOOTER_META}}</span>
+    </footer>
+  </div>
+</body>
+</html>
