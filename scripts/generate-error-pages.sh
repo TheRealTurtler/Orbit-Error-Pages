@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate one standalone HTML error page per entry in translation file.
+# Generate one standalone HTML error page per entry in an error translation file.
 # The shared URL token is intentionally left for Apache's mod_substitute filter.
 
 set -Eeuo pipefail
@@ -12,7 +12,7 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! python3 -c 'import html, json, pathlib, tempfile' >/dev/null 2>&1; then
+if ! python3 -c 'import html, json, os, pathlib, re, sys, tempfile' >/dev/null 2>&1; then
   echo "Error: Python 3 is present, but required standard-library modules are unavailable." >&2
   exit 1
 fi
@@ -22,8 +22,6 @@ PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 
 TEMPLATE_FILE="${PROJECT_ROOT}/templates/error.html"
 OUTPUT_DIR="${PROJECT_ROOT}/public/errors"
-
-# Default language used for generated HTML pages.
 DEFAULT_LANGUAGE="en"
 
 usage() {
@@ -31,8 +29,8 @@ usage() {
 Usage: ./scripts/generate-error-pages.sh [options]
 
 Options:
-  --language CODE      Default language for generated pages (default: en)
-                       Example: en, de, en-US
+  --language CODE      Default language for generated HTML pages (default: en)
+                       Example: en or de
   --output-dir DIR     Output directory. Default: public/errors/
   -h, --help           Show this help.
 
@@ -75,28 +73,20 @@ while (($#)); do
   esac
 done
 
-# Validate the language code to prevent invalid paths.
+# Validate language before using it as part of a filename.
 if [[ ! "$DEFAULT_LANGUAGE" =~ ^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$ ]]; then
   echo "Error: Invalid language code: ${DEFAULT_LANGUAGE}" >&2
   exit 2
 fi
 
-# Load the selected translation file.
-TRANSLATION_FILE="${PROJECT_ROOT}/public/translations/${DEFAULT_LANGUAGE}.json"
+TRANSLATION_FILE="${PROJECT_ROOT}/public/translations/error-${DEFAULT_LANGUAGE}.json"
 
-[[ -f "$TEMPLATE_FILE" ]] || {
-  echo "Template not found: $TEMPLATE_FILE" >&2
-  exit 1
-}
-
-[[ -f "$TRANSLATION_FILE" ]] || {
-  echo "Translation file not found: $TRANSLATION_FILE" >&2
-  exit 1
-}
+[[ -f "$TEMPLATE_FILE" ]] || { echo "Template not found: $TEMPLATE_FILE" >&2; exit 1; }
+[[ -f "$TRANSLATION_FILE" ]] || { echo "Translation file not found: $TRANSLATION_FILE" >&2; exit 1; }
 
 # Python's standard library handles JSON parsing and HTML escaping safely.
 # Bash remains the user-facing runner; no jq or third-party Python packages are needed.
-python3 - "$TEMPLATE_FILE" "$TRANSLATION_FILE" "$OUTPUT_DIR" <<'PY'
+python3 - "$TEMPLATE_FILE" "$TRANSLATION_FILE" "$DEFAULT_LANGUAGE" "$OUTPUT_DIR" <<'PY'
 import html
 import json
 import os
@@ -108,19 +98,22 @@ from pathlib import Path
 
 template_path = Path(sys.argv[1])
 translation_path = Path(sys.argv[2])
-output_dir = Path(sys.argv[3])
+language = sys.argv[3]
+output_dir = Path(sys.argv[4])
 
-print(f"Template: {template_path}")
-print(f"Translation: {translation_path}")
+print(f"Template:         {template_path}")
+print(f"Translation:      {translation_path}")
+print(f"Default Language: {language}")
+print(f"Output Directory: {output_dir}")
 
 try:
     template = template_path.read_text(encoding="utf-8")
     translations = json.loads(translation_path.read_text(encoding="utf-8"))
 except (OSError, UnicodeError, json.JSONDecodeError) as error:
-    raise SystemExit(f"Error reading template or English translations: {error}")
+    raise SystemExit(f"Error reading template or {language} translations: {error}")
 
 # The URL prefix is deliberately not resolved here. Apache replaces this token
-# in HTML responses, so changing the Alias only requires editing one Apache Define.
+# in HTML responses, so the generator and template remain independent of Alias.
 url_token = "__ORBIT_ERROR_URL__"
 if url_token not in template:
     raise SystemExit(f"The template must contain the Apache URL token {url_token!r}.")
@@ -139,7 +132,7 @@ def required_string(data, dotted_key):
 
 pages = translations.get("pages")
 if not isinstance(pages, dict) or not pages:
-    raise SystemExit("The English translation file must contain a non-empty 'pages' object.")
+    raise SystemExit(f"The {language} translation file must contain a non-empty 'pages' object.")
 
 common_keys = [
     "site.header",
@@ -166,7 +159,7 @@ required_page_fields = [
 codes = sorted(pages.keys(), key=lambda item: int(item) if str(item).isdigit() else 10000)
 for code in codes:
     if not re.fullmatch(r"\d{3}", str(code)):
-        raise SystemExit(f"Invalid HTTP status-code key in translations/en.json: {code!r}")
+        raise SystemExit(f"Invalid HTTP status-code key in error-{language}.json: {code!r}")
     for field in required_page_fields:
         required_string(pages[code], field)
 
@@ -197,7 +190,6 @@ for code in codes:
         token = match.group(1)
         if token not in values:
             raise SystemExit(f"Unknown template placeholder: {{{{{token}}}}}")
-        # Escape translation text for safe placement in text nodes and attributes.
         return html.escape(str(values[token]), quote=True)
 
     rendered = re.sub(r"\{\{([A-Z_]+)\}\}", substitute, template)

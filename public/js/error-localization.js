@@ -1,24 +1,32 @@
 /*
- * Orbit Space — localization
- * - Loads the complete English and German dictionaries from /translations/.
- * - English is already present in the static HTML and remains the fallback.
- * - A saved choice wins; otherwise the browser's preferred language is used.
- * - If JSON or JavaScript fails, the page remains fully readable in English.
+ * Orbit Space — error-page localization
+ *
+ * Loads exactly one error dictionary (error-en.json or error-de.json) on page
+ * load. The other language is fetched only after the visitor selects it.
+ * English text in the generated HTML remains the no-JavaScript fallback.
  */
 (() => {
   'use strict';
 
   const STORAGE_KEY = 'orbit-space-error-pages-language';
-  const supportedLanguages = ['en', 'de'];
-  const scriptUrl = document.currentScript?.src || `${window.location.origin}/js/localization.js`;
-  const translationsUrl = new URL('../translations/', scriptUrl);
-  const dictionaries = Object.create(null);
+  const SUPPORTED_LANGUAGES = ['en', 'de'];
+  const dictionaries = new Map();
+  const requests = new Map();
   let currentLanguage = 'en';
+  let selectionSequence = 0;
+
+  // Resolve the translation directory from this script URL, not the current
+  // document URL (which may be the original URL that caused an HTTP error).
+  const scriptElement = document.currentScript
+    || Array.from(document.scripts).find((script) => /error-localization\.js(?:[?#].*)?$/.test(script.src));
+  const scriptUrl = scriptElement?.src
+    || new URL('js/error-localization.js', document.baseURI).href;
+  const translationsUrl = new URL('../translations/', scriptUrl);
 
   function readStoredLanguage() {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      return supportedLanguages.includes(saved) ? saved : null;
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      return SUPPORTED_LANGUAGES.includes(stored) ? stored : null;
     } catch (_error) {
       return null;
     }
@@ -30,34 +38,61 @@
       : [navigator.language || ''];
 
     for (const candidate of candidates) {
-      const normalized = String(candidate).toLowerCase().split('-')[0];
-      if (supportedLanguages.includes(normalized)) return normalized;
+      const language = String(candidate).toLowerCase().split(/[-_]/)[0];
+      if (SUPPORTED_LANGUAGES.includes(language)) return language;
     }
     return 'en';
   }
 
-  async function loadDictionary(language) {
-    const response = await fetch(new URL(`${language}.json`, translationsUrl), {
+  function loadDictionary(language) {
+    if (!SUPPORTED_LANGUAGES.includes(language)) {
+      return Promise.reject(new Error(`Unsupported language: ${language}`));
+    }
+    if (dictionaries.has(language)) return Promise.resolve(dictionaries.get(language));
+    if (requests.has(language)) return requests.get(language);
+
+    const fileName = `error-${language}.json`;
+    const fileUrl = new URL(fileName, translationsUrl);
+    const request = fetch(fileUrl, {
       headers: { Accept: 'application/json' },
-      credentials: 'same-origin'
-    });
-    if (!response.ok) throw new Error(`Could not load ${language}.json (${response.status})`);
-    return response.json();
+      credentials: 'same-origin',
+      cache: 'default'
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Could not load ${fileName} (${response.status})`);
+        return response.json();
+      })
+      .then((dictionary) => {
+        if (!dictionary || typeof dictionary !== 'object' || Array.isArray(dictionary)) {
+          throw new Error(`Invalid translation dictionary: ${fileName}`);
+        }
+        dictionaries.set(language, dictionary);
+        return dictionary;
+      })
+      .catch((error) => {
+        requests.delete(language);
+        throw error;
+      });
+
+    requests.set(language, request);
+    return request;
   }
 
-  function getValue(dictionary, path) {
-    return path.split('.').reduce((value, part) => {
-      return value && Object.prototype.hasOwnProperty.call(value, part) ? value[part] : undefined;
+  function getValue(dictionary, dottedKey) {
+    return dottedKey.split('.').reduce((value, part) => {
+      return value && Object.prototype.hasOwnProperty.call(value, part)
+        ? value[part]
+        : undefined;
     }, dictionary);
   }
 
-  function translate(path) {
-    const value = getValue(dictionaries[currentLanguage], path);
+  function translate(dottedKey) {
+    const value = getValue(dictionaries.get(currentLanguage), dottedKey);
     return typeof value === 'string' ? value : null;
   }
 
   function applyTranslations() {
-    const dictionary = dictionaries[currentLanguage];
+    const dictionary = dictionaries.get(currentLanguage);
     if (!dictionary) return;
 
     document.documentElement.lang = currentLanguage;
@@ -73,7 +108,7 @@
     });
 
     const languageSwitch = document.querySelector('.language-switch');
-    if (languageSwitch) languageSwitch.hidden = !(dictionaries.en && dictionaries.de);
+    if (languageSwitch) languageSwitch.hidden = false;
 
     document.querySelectorAll('[data-language]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage));
@@ -84,20 +119,32 @@
     }));
   }
 
-  function setLanguage(language, persist = true) {
-    if (!supportedLanguages.includes(language) || !dictionaries[language]) return;
+  async function setLanguage(language, persist = true) {
+    if (!SUPPORTED_LANGUAGES.includes(language)) return false;
+    const sequence = ++selectionSequence;
+
+    try {
+      await loadDictionary(language);
+    } catch (error) {
+      console.warn(`[Orbit Space] ${error.message}`);
+      return false;
+    }
+
+    if (sequence !== selectionSequence) return false;
     currentLanguage = language;
+
     if (persist) {
       try {
         window.localStorage.setItem(STORAGE_KEY, language);
       } catch (_error) {
-        // Private browsing or strict storage policies: the selection still works for this page.
+        // The current page still changes language if storage is unavailable.
       }
     }
+
     applyTranslations();
+    return true;
   }
 
-  // Expose a tiny read-only translation interface for navigation.js.
   window.OrbitLocalization = {
     get language() { return currentLanguage; },
     t: translate,
@@ -105,28 +152,20 @@
   };
 
   document.querySelectorAll('[data-language]').forEach((button) => {
-    button.addEventListener('click', () => setLanguage(button.dataset.language));
+    button.addEventListener('click', () => {
+      void setLanguage(button.dataset.language);
+    });
   });
 
-  (async () => {
-    const [englishResult, germanResult] = await Promise.allSettled([
-      loadDictionary('en'),
-      loadDictionary('de')
-    ]);
+  async function initialize() {
+    const preferredLanguage = readStoredLanguage() || detectBrowserLanguage();
+    const loaded = await setLanguage(preferredLanguage, false);
+    if (!loaded && preferredLanguage !== 'en') {
+      await setLanguage('en', false);
+    }
+  }
 
-    if (englishResult.status === 'fulfilled') dictionaries.en = englishResult.value;
-    if (germanResult.status === 'fulfilled') dictionaries.de = germanResult.value;
-
-    // If even the translations fail, do not modify the English HTML fallback.
-    if (!dictionaries.en && !dictionaries.de) return;
-
-    const preferred = readStoredLanguage() || detectBrowserLanguage();
-    // Never force German on an English visitor just because en.json failed.
-    // If the preferred dictionary is unavailable, try English; otherwise keep
-    // the complete English text already present in the static HTML.
-    const selected = dictionaries[preferred] ? preferred : 'en';
-    if (dictionaries[selected]) setLanguage(selected, false);
-  })().catch(() => {
-    // Any unexpected localization error leaves the static English page intact.
+  void initialize().catch((error) => {
+    console.warn('[Orbit Space] Error-page localization could not be initialized.', error);
   });
 })();

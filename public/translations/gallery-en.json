@@ -1,0 +1,227 @@
+{
+  "site": {
+    "header": "ORBIT / NETWORK CONTROL",
+    "footer": "ORBITAL RESPONSE SYSTEM"
+  },
+  "controls": {
+    "motionAria": "Background effects",
+    "motionLabel": "Background effects",
+    "languageNav": "Language selection",
+    "languageDE": "Switch language to German",
+    "languageEN": "Switch language to English"
+  },
+  "gallery": {
+    "eyebrow": "ORBITAL RESPONSE SYSTEM",
+    "title": "HTTP error page gallery",
+    "intro": "Explore the Orbit Space collection. Select a status code to preview its matching standalone error page.",
+    "clientKicker": "400–499  /  CLIENT SIDE",
+    "clientTitle": "Client errors",
+    "clientDescription": "These responses indicate that something about the request or the client’s access prevented it from being completed.",
+    "serverKicker": "500–599  /  SERVER SIDE",
+    "serverTitle": "Server errors",
+    "serverDescription": "These responses indicate that the server or an upstream service could not successfully complete a valid request.",
+    "totalPages": "error pages",
+    "statusPages": "status pages",
+    "note": "The collection includes standard HTTP statuses as well as provider-specific and legacy codes. Configure Apache to use the individual files in the errors directory.",
+    "overview": "Collection overview",
+    "footerMeta": "HTTP STATUS PAGE COLLECTION · ORBIT SPACE"
+  },
+  "pages": {
+    "400": {
+      "eyebrow": "REQUEST MALFORMED",
+      "title": "The request went off course."
+    },
+    "401": {
+      "eyebrow": "IDENTITY NOT VERIFIED",
+      "title": "Authentication is required for this sector."
+    },
+    "402": {
+      "eyebrow": "PAYMENT REQUIRED",
+      "title": "This destination requires payment."
+    },
+    "403": {
+      "eyebrow": "ACCESS RESTRICTED",
+      "title": "This area is off limits."
+    },
+    "404": {
+      "eyebrow": "SIGNAL LOST",
+      "title": "This page is lost in space."
+    },
+    "405": {
+      "eyebrow": "METHOD NOT SUPPORTED",
+      "title": "This route does not accept that manoeuvre."
+    },
+    "406": {
+      "eyebrow": "NO ACCEPTABLE FORMAT",
+      "title": "We cannot find a compatible transmission format."
+    },
+    "407": {
+      "eyebrow": "PROXY AUTHENTICATION",
+      "title": "The relay station needs your credentials."
+    },
+    "408": {
+      "eyebrow": "REQUEST TIMED OUT",
+      "title": "The signal took too long to arrive."
+    },
+    "409": {
+      "eyebrow": "STATE CONFLICT",
+      "title": "Two transmissions are crossing paths."
+    },
+    "410": {
+      "eyebrow": "DESTINATION REMOVED",
+      "title": "This destination has left the map."
+    },
+    "411": {
+      "eyebrow": "LENGTH REQUIRED",
+      "title": "The transmission is missing its measurements."
+    },
+    "412": {
+      "eyebrow": "PRECONDITION FAILED",
+      "title": "A mission condition was not met."
+    },
+    "413": {
+      "eyebrow": "PAYLOAD TOO LARGE",
+      "title": "The cargo exceeds the ship limit."
+    },
+    "414": {
+      "eyebrow": "ADDRESS TOO LONG",
+      "title": "The coordinates exceed the navigation limit."
+    },
+    "415": {
+      "eyebrow": "UNSUPPORTED MEDIA",
+      "title": "This cargo format cannot be processed."
+    },
+    "416": {
+      "eyebrow": "RANGE NOT AVAILABLE",
+      "title": "The requested sector is outside the mapped range."
+    },
+    "417": {
+      "eyebrow": "EXPECTATION FAILED",
+      "title": "The expected response never arrived."
+    },
+    "418": {
+      "eyebrow": "BREWING PROTOCOL",
+      "title": "This vessel is a teapot, not a spacecraft."
+    },
+    "421": {
+      "eyebrow": "MISDIRECTED REQUEST",
+      "title": "This signal reached the wrong station."
+    },
+    "422": {
+      "eyebrow": "CONTENT NOT PROCESSABLE",
+      "title": "The message arrived, but its meaning is unclear."
+    },
+    "423": {
+      "eyebrow": "RESOURCE LOCKED",
+      "title": "This sector is currently locked."
+    },
+    "424": {
+      "eyebrow": "DEPENDENCY FAILED",
+      "title": "A linked mission could not be completed."
+    },
+    "425": {
+      "eyebrow": "REQUEST TOO EARLY",
+      "title": "The signal arrived before the station was ready."
+    },
+    "426": {
+      "eyebrow": "UPGRADE REQUIRED",
+      "title": "This connection needs a new protocol."
+    },
+    "428": {
+      "eyebrow": "PRECONDITION REQUIRED",
+      "title": "A confirmation signal is missing."
+    },
+    "429": {
+      "eyebrow": "RATE LIMIT REACHED",
+      "title": "The communication channel is overloaded."
+    },
+    "431": {
+      "eyebrow": "HEADERS TOO LARGE",
+      "title": "The transmission header exceeds the limit."
+    },
+    "451": {
+      "eyebrow": "ACCESS RESTRICTED BY LAW",
+      "title": "This destination is unavailable in this region."
+    },
+    "500": {
+      "eyebrow": "INTERNAL SYSTEM FAILURE",
+      "title": "Something went wrong on board."
+    },
+    "501": {
+      "eyebrow": "CAPABILITY NOT IMPLEMENTED",
+      "title": "This station does not support that manoeuvre."
+    },
+    "502": {
+      "eyebrow": "UPSTREAM SIGNAL INVALID",
+      "title": "The relay station returned an invalid signal."
+    },
+    "503": {
+      "eyebrow": "SYSTEM TEMPORARILY OFFLINE",
+      "title": "This station is temporarily out of service."
+    },
+    "504": {
+      "eyebrow": "GATEWAY TIMEOUT",
+      "title": "The reply did not reach orbit in time."
+    },
+    "505": {
+      "eyebrow": "HTTP VERSION NOT SUPPORTED",
+      "title": "This station does not speak that protocol version."
+    },
+    "506": {
+      "eyebrow": "VARIANT NEGOTIATION ERROR",
+      "title": "The response routes are in a loop."
+    },
+    "507": {
+      "eyebrow": "STORAGE CAPACITY REACHED",
+      "title": "There is not enough room in the cargo bay."
+    },
+    "508": {
+      "eyebrow": "LOOP DETECTED",
+      "title": "The route keeps returning to itself."
+    },
+    "509": {
+      "eyebrow": "BANDWIDTH LIMIT REACHED",
+      "title": "The transmission capacity is exhausted."
+    },
+    "510": {
+      "eyebrow": "EXTENSION REQUIRED",
+      "title": "The request needs an extension this station does not provide."
+    },
+    "511": {
+      "eyebrow": "NETWORK AUTHENTICATION",
+      "title": "The network requires another checkpoint."
+    },
+    "520": {
+      "eyebrow": "UNKNOWN ORIGIN ERROR",
+      "title": "The origin station sent an unknown signal."
+    },
+    "521": {
+      "eyebrow": "ORIGIN SERVER OFFLINE",
+      "title": "The origin station is not responding."
+    },
+    "522": {
+      "eyebrow": "ORIGIN CONNECTION TIMEOUT",
+      "title": "The origin station did not answer in time."
+    },
+    "523": {
+      "eyebrow": "ORIGIN UNREACHABLE",
+      "title": "The origin station is beyond reach."
+    },
+    "524": {
+      "eyebrow": "ORIGIN RESPONSE TIMEOUT",
+      "title": "The origin station took too long to respond."
+    },
+    "525": {
+      "eyebrow": "TLS HANDSHAKE FAILED",
+      "title": "The secure connection could not be established."
+    },
+    "526": {
+      "eyebrow": "INVALID ORIGIN CERTIFICATE",
+      "title": "The origin certificate could not be trusted."
+    },
+    "530": {
+      "eyebrow": "ORIGIN DNS ERROR",
+      "title": "The origin coordinates could not be resolved."
+    }
+  }
+}
