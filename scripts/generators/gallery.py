@@ -1,9 +1,9 @@
 """Generate the public gallery from the actual generated error-page files."""
 
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
-from .common import escape, find_error_page_codes, load_json, render_template, required_string, write_text_atomic
+from .common import apply_base_path, escape, find_error_page_codes, load_json, render_template, required_string, write_text_atomic
 
 GALLERY_FIELDS = (
     "eyebrow",
@@ -42,6 +42,7 @@ def generate_gallery(
     language: str,
     error_translations: Dict[str, Any],
     error_output_dir: Path,
+    base_path: Optional[str] = None,
 ) -> Path:
     template_path = project_root / "templates" / "gallery.html"
     gallery_translation_path = project_root / "public" / "translations" / f"gallery-{language}.json"
@@ -130,8 +131,7 @@ def generate_gallery(
         "CLIENT_CARDS": client_cards,
         "SERVER_CARDS": server_cards,
     })
-    if "__ORBIT_ERROR_URL__" not in rendered:
-        raise SystemExit("The gallery template must retain the __ORBIT_ERROR_URL__ Apache token.")
+    rendered = apply_base_path(rendered, base_path, template_path)
 
     write_text_atomic(output_path, rendered)
     print(

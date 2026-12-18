@@ -1,9 +1,9 @@
 """Generate standalone HTTP error pages from the shared HTML template."""
 
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-from .common import load_json, render_template, required_string, write_text_atomic
+from .common import apply_base_path, load_json, render_template, required_string, write_text_atomic
 
 PAGE_FIELDS = (
     "eyebrow",
@@ -26,7 +26,9 @@ COMMON_FIELDS = (
 )
 
 
-def generate_error_pages(project_root: Path, language: str, output_dir: Path) -> Tuple[Dict[str, Any], List[str]]:
+def generate_error_pages(
+    project_root: Path, language: str, output_dir: Path, base_path: Optional[str] = None
+) -> Tuple[Dict[str, Any], List[str]]:
     template_path = project_root / "templates" / "error.html"
     translation_path = project_root / "public" / "translations" / f"error-{language}.json"
 
@@ -80,8 +82,7 @@ def generate_error_pages(project_root: Path, language: str, output_dir: Path) ->
             "PAGE_FOOTER": page["footer"],
         }
         rendered = render_template(template, values)
-        if "__ORBIT_ERROR_URL__" not in rendered:
-            raise SystemExit("The error template must retain the __ORBIT_ERROR_URL__ Apache token.")
+        rendered = apply_base_path(rendered, base_path, template_path)
         write_text_atomic(output_dir / f"{code}.html", rendered)
 
     print(f"Generated {len(codes)} error pages ({language}) from {template_path} + {translation_path}")

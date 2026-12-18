@@ -14,6 +14,7 @@
 
   let destination = 'home';
   let sameOriginReferrer = '';
+  const homepageUrl = '/';
 
   try {
     if (document.referrer) {
@@ -33,7 +34,7 @@
     const translated = window.OrbitLocalization?.t(key);
     label.dataset.i18n = key;
     label.textContent = translated || fallback;
-    link.href = destination === 'back' ? sameOriginReferrer : '/';
+    link.href = destination === 'back' ? sameOriginReferrer : homepageUrl;
   }
 
   if (destination === 'back') {

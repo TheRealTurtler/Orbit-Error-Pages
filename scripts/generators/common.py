@@ -11,6 +11,53 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 
+PUBLIC_URL_TOKEN = "__ORBIT_ERROR_URL__"
+
+
+def normalize_base_path(value: str) -> str:
+    """Normalize a root-relative public path for static hosting."""
+    if value == "":
+        return "/"
+    if not value.startswith("/") or value.startswith("//"):
+        raise SystemExit(
+            "Invalid --base-path: use a root-relative path such as '/orbit-error-pages/'."
+        )
+    if any(character in value for character in ("\\", "?", "#", "\x00")):
+        raise SystemExit("Invalid --base-path: query strings, fragments and backslashes are not allowed.")
+    if any(character.isspace() or ord(character) < 32 for character in value):
+        raise SystemExit("Invalid --base-path: whitespace and control characters are not allowed.")
+
+    # A trailing slash is optional at input, but always present in generated URLs.
+    stripped = value.strip("/")
+    if not stripped:
+        return "/"
+
+    segments = stripped.split("/")
+    segment_pattern = re.compile(r"^[A-Za-z0-9._~-]+$")
+    for segment in segments:
+        if segment in (".", "..") or not segment_pattern.fullmatch(segment):
+            raise SystemExit(
+                "Invalid --base-path segment. Use simple URL path segments containing "
+                "letters, numbers, dots, underscores or hyphens."
+            )
+    return "/" + "/".join(segments) + "/"
+
+
+def apply_base_path(rendered: str, base_path: Optional[str], source: Path) -> str:
+    """Keep the Apache token by default, or replace it for static sub-path hosting."""
+    if PUBLIC_URL_TOKEN not in rendered:
+        raise SystemExit(
+            f"The generated HTML from {source} does not contain {PUBLIC_URL_TOKEN}."
+        )
+    if base_path is None:
+        return rendered
+
+    result = rendered.replace(PUBLIC_URL_TOKEN, base_path)
+    if PUBLIC_URL_TOKEN in result:
+        raise SystemExit(f"Unresolved public URL token in generated HTML from {source}.")
+    return result
+
+
 def load_json(path: Path) -> Dict[str, Any]:
     """Load a UTF-8 JSON object and provide a clear error for invalid input."""
     try:

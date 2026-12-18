@@ -13,7 +13,7 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from generators.common import load_json, required_string, validate_same_structure  # noqa: E402
+from generators.common import load_json, normalize_base_path, required_string, validate_same_structure  # noqa: E402
 from generators.error_pages import generate_error_pages  # noqa: E402
 from generators.gallery import generate_gallery  # noqa: E402
 
@@ -35,6 +35,15 @@ def parse_arguments() -> argparse.Namespace:
         type=Path,
         default=PROJECT_ROOT / "public" / "errors",
         help="Output directory for generated error HTML pages (default: public/errors).",
+    )
+    parser.add_argument(
+        "--base-path",
+        metavar="PATH",
+        default=None,
+        help=(
+            "Optional root-relative public URL prefix, e.g. '/orbit-error-pages/'. "
+            "When omitted, the __ORBIT_ERROR_URL__ token is retained for Apache mod_substitute."
+        ),
     )
     return parser.parse_args()
 
@@ -99,6 +108,7 @@ def validate_translation_sets() -> Dict[str, Dict[str, Any]]:
 
 def main() -> int:
     args = parse_arguments()
+    base_path = None if args.base_path is None else normalize_base_path(args.base_path)
     validate_translation_sets()
     selected = args.language
     output_dir = args.output_dir
@@ -107,12 +117,14 @@ def main() -> int:
 
     print("Generating Orbit error pages and gallery...")
     print(f"Language: {selected}")
+    print(f"Base path: {base_path if base_path is not None else '(none)'}")
     print(f"Output directory: {output_dir}")
 
     # The error generator runs first. The gallery then discovers the HTML files
-    # actually present in the generated output directory.
-    error_data, _codes = generate_error_pages(PROJECT_ROOT, selected, output_dir)
-    generate_gallery(PROJECT_ROOT, selected, error_data, output_dir)
+    # actually present in the generated output directory. Both receive the same
+    # optional path so that every generated link and asset URL stays consistent.
+    error_data, _codes = generate_error_pages(PROJECT_ROOT, selected, output_dir, base_path)
+    generate_gallery(PROJECT_ROOT, selected, error_data, output_dir, base_path)
 
     print("Generation completed successfully.")
     return 0
